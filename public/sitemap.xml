@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: swap placeholder domain for the real production domain once it's confirmed -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.lauraedemy.com/</loc>
+  </url>
+  <url>
+    <loc>https://www.lauraedemy.com/about</loc>
+  </url>
+  <url>
+    <loc>https://www.lauraedemy.com/programs</loc>
+  </url>
+  <url>
+    <loc>https://www.lauraedemy.com/summer</loc>
+  </url>
+  <url>
+    <loc>https://www.lauraedemy.com/how-it-works</loc>
+  </url>
+  <url>
+    <loc>https://www.lauraedemy.com/why-us</loc>
+  </url>
+  <url>
+    <loc>https://www.lauraedemy.com/for-parents</loc>
+  </url>
+  <url>
+    <loc>https://www.lauraedemy.com/tutors</loc>
+  </url>
+  <url>
+    <loc>https://www.lauraedemy.com/testimonials</loc>
+  </url>
+  <url>
+    <loc>https://www.lauraedemy.com/faq</loc>
+  </url>
+  <url>
+    <loc>https://www.lauraedemy.com/contact</loc>
+  </url>
+</urlset>

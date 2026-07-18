@@ -1,0 +1,466 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #fffaf0;
+  --color-cream-soft: #fdf3dd;
+  --color-brown: #3b2415;
+  --color-brown-soft: #6b4a30;
+  --color-gold: #d9a441;
+  --color-gold-soft: #f2c94c;
+  --color-whatsapp: #25d366;
+  --color-science: #6b3fa0;
+  --color-science-soft: #8c63bd;
+  --color-heritage: #2f6f4e;
+  --color-heritage-soft: #e07a29;
+
+  --font-heading: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Semantic aliases — swapped per-section via [data-theme] and in dark mode */
+:root {
+  --bg: var(--color-cream);
+  --bg-alt: var(--color-cream-soft);
+  --text: var(--color-brown);
+  --text-soft: var(--color-brown-soft);
+  --accent: var(--color-gold);
+  --accent-soft: var(--color-gold-soft);
+  --accent-contrast: var(--color-brown);
+  --shadow: 0 10px 30px rgba(59, 36, 21, 0.12);
+}
+
+/* Science & Mathematics theme: Cream + Purple + Gold */
+[data-theme='science'] {
+  --accent: var(--color-science);
+  --accent-soft: var(--color-science-soft);
+  --accent-contrast: #ffffff;
+  --bg-alt: #f6f1fb;
+}
+
+/* Heritage Language theme: Cream + Green + Orange/Gold */
+[data-theme='heritage'] {
+  --accent: var(--color-heritage);
+  --accent-soft: var(--color-heritage-soft);
+  --accent-contrast: #ffffff;
+  --bg-alt: #f0f7f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #201409;
+    --bg-alt: #2b1c10;
+    --text: #f7ecd9;
+    --text-soft: #d8c3a5;
+  }
+}
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply m-0 font-body antialiased leading-[1.6];
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply m-0 mb-[0.6em] font-heading leading-[1.2];
+    color: var(--text);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw + 1rem, 3.2rem);
+  }
+  h2 {
+    font-size: clamp(1.6rem, 2.5vw + 1rem, 2.4rem);
+  }
+  h3 {
+    font-size: clamp(1.2rem, 1.5vw + 1rem, 1.5rem);
+  }
+
+  p {
+    @apply m-0 mb-[1em];
+  }
+
+  ul {
+    @apply m-0 p-0;
+  }
+
+  #root {
+    @apply flex flex-col;
+    min-height: 100svh;
+  }
+
+  main {
+    @apply flex-1;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto w-full px-6 sm:px-8 lg:px-12;
+    max-width: 1180px;
+  }
+
+  .section {
+    @apply py-16;
+  }
+  .section--alt {
+    background: var(--bg-alt);
+  }
+
+  .section-title {
+    @apply mx-auto mb-10 text-center;
+    max-width: 760px;
+  }
+  .section-title p {
+    @apply m-0;
+    color: var(--text-soft);
+  }
+
+  .eyebrow {
+    @apply mb-3 inline-block text-[0.8rem] font-bold tracking-[0.12em] uppercase;
+    color: var(--accent);
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-transparent px-7 py-3.5 text-base font-semibold no-underline transition-transform duration-150 ease-in-out;
+  }
+  .btn:hover {
+    @apply -translate-y-0.5;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-contrast, #fff);
+    box-shadow: var(--shadow);
+  }
+
+  .btn-outline {
+    @apply bg-transparent;
+    border-color: var(--color-brown);
+    color: var(--text);
+  }
+
+  .btn-whatsapp {
+    @apply bg-whatsapp text-white;
+  }
+
+  .btn-row {
+    @apply flex flex-wrap gap-4;
+  }
+  .btn-row--center {
+    @apply justify-center;
+  }
+
+  /* Cards & grids */
+  .grid {
+    @apply grid gap-7;
+  }
+  .grid-2 {
+    @apply grid-cols-1 md:grid-cols-2;
+  }
+  .grid-3 {
+    @apply grid-cols-1 md:grid-cols-3;
+  }
+
+  .card {
+    @apply rounded-[14px] p-8;
+    background: var(--bg);
+    border: 1px solid rgba(59, 36, 21, 0.1);
+    box-shadow: var(--shadow);
+  }
+
+  .check-list {
+    @apply flex list-none flex-col gap-3.5;
+  }
+  .check-list li {
+    @apply flex items-start gap-3;
+  }
+  .check-list li::before {
+    content: '✓';
+    @apply flex h-[26px] w-[26px] flex-shrink-0 items-center justify-center rounded-full text-[0.8rem] font-bold;
+    background: var(--accent);
+    color: var(--accent-contrast, #fff);
+  }
+
+  .price-tag {
+    @apply my-4 inline-flex items-baseline gap-1.5 font-heading text-3xl;
+    color: var(--accent);
+  }
+  .price-tag span {
+    @apply font-body text-base;
+    color: var(--text-soft);
+  }
+
+  .step-list {
+    @apply m-0 grid list-none gap-5 p-0;
+    counter-reset: step;
+  }
+  .step-list li {
+    @apply flex items-start gap-[18px];
+    counter-increment: step;
+  }
+  .step-list li::before {
+    content: counter(step);
+    @apply flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full font-bold;
+    background: var(--accent);
+    color: var(--accent-contrast, #fff);
+  }
+
+  .quote {
+    @apply my-8 pl-5 font-heading text-[1.3rem] italic;
+    border-left: 4px solid var(--accent);
+    color: var(--text);
+  }
+
+  .note {
+    @apply text-[0.85rem];
+    color: var(--text-soft);
+  }
+
+  /* Forms */
+  .form-grid {
+    @apply grid grid-cols-1 gap-5 sm:grid-cols-2;
+  }
+  .form-field {
+    @apply flex flex-col gap-1.5;
+  }
+  .form-field--full {
+    @apply sm:col-span-2;
+  }
+  .form-field label {
+    @apply text-[0.9rem] font-semibold;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    @apply rounded-[8px] px-3.5 py-3;
+    font: inherit;
+    border: 1px solid rgba(59, 36, 21, 0.25);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .form-field textarea {
+    @apply resize-y;
+    min-height: 120px;
+  }
+
+  .checkbox-group {
+    @apply flex flex-wrap gap-3;
+  }
+  .checkbox-group label {
+    @apply flex items-center gap-2 text-[0.95rem] font-medium;
+  }
+
+  .radio-group {
+    @apply flex gap-5;
+  }
+  .radio-group label {
+    @apply flex items-center gap-1.5;
+  }
+
+  .form-status {
+    @apply mt-4 font-semibold;
+  }
+  .form-status--success {
+    @apply text-heritage;
+  }
+  .form-status--error {
+    color: #b3261e;
+  }
+
+  .hero {
+    @apply pt-20 pb-16 text-center;
+  }
+  .hero .lede,
+  .lede {
+    @apply mx-auto mb-8 text-[1.15rem];
+    max-width: 680px;
+    color: var(--text-soft);
+  }
+
+  .faq-item {
+    @apply py-[18px];
+    border-bottom: 1px solid rgba(59, 36, 21, 0.15);
+  }
+  .faq-question {
+    @apply flex w-full cursor-pointer items-center justify-between gap-4 border-none bg-transparent p-0 text-left text-[1.05rem] font-bold;
+    color: var(--text);
+  }
+  .faq-icon {
+    @apply flex-shrink-0 text-[1.3rem];
+    color: var(--accent);
+  }
+  .faq-answer {
+    @apply mt-3;
+    color: var(--text-soft);
+  }
+
+  /* Header */
+  .site-header {
+    @apply sticky top-0 z-50;
+    background: var(--color-cream);
+    border-bottom: 1px solid rgba(59, 36, 21, 0.1);
+  }
+  .site-header__inner {
+    @apply flex items-center justify-between gap-5 py-3.5;
+  }
+
+  .brand {
+    @apply flex items-center gap-2.5 no-underline;
+    color: var(--color-brown);
+  }
+  .brand__mark {
+    @apply flex;
+    color: var(--color-gold);
+  }
+  .brand__text {
+    @apply flex flex-col font-heading text-xl leading-[1.1] font-bold;
+  }
+  .brand__text small {
+    @apply font-body text-[0.62rem] font-medium tracking-[0.08em] uppercase;
+    color: var(--color-brown-soft);
+  }
+
+  .nav-toggle {
+    @apply hidden flex-col gap-[5px] border-none bg-transparent p-2;
+  }
+  .nav-toggle span {
+    @apply block h-0.5 w-6;
+    background: var(--color-brown);
+  }
+
+  .site-nav {
+    @apply flex items-center gap-6;
+  }
+  .site-nav ul {
+    @apply flex list-none flex-wrap items-center gap-[18px];
+  }
+  .site-nav a {
+    @apply text-[0.92rem] font-semibold no-underline;
+    color: var(--color-brown-soft);
+  }
+  .site-nav a.is-active,
+  .site-nav a:hover {
+    color: var(--color-gold);
+  }
+  .site-nav__cta .btn {
+    @apply px-5 py-2.5 text-[0.9rem];
+  }
+
+  @media (max-width: 1024px) {
+    .nav-toggle {
+      @apply flex;
+    }
+
+    .site-nav {
+      @apply hidden flex-col items-stretch gap-0 px-0 pt-2 pb-6;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: calc(100svh - 100%);
+      overflow-y: auto;
+      background: var(--color-cream);
+      border-bottom: 1px solid rgba(59, 36, 21, 0.1);
+      box-shadow: var(--shadow);
+    }
+
+    .site-nav.is-open {
+      @apply flex;
+    }
+
+    .site-nav ul {
+      @apply flex w-full flex-col flex-nowrap items-stretch gap-0;
+    }
+
+    .site-nav ul li {
+      @apply w-full border-b border-[rgba(59,36,21,0.08)];
+    }
+
+    .site-nav a {
+      @apply block w-full px-6 py-4 text-base;
+    }
+
+    .site-nav__cta {
+      @apply flex w-full px-6 pt-5;
+    }
+    .site-nav__cta .btn {
+      @apply w-full;
+    }
+  }
+
+  /* Footer */
+  .site-footer {
+    @apply mt-20;
+    background: var(--color-brown);
+    color: var(--color-cream);
+  }
+  .site-footer a {
+    @apply opacity-85 no-underline;
+    color: var(--color-cream);
+  }
+  .site-footer a:hover {
+    @apply opacity-100;
+    color: var(--color-gold-soft);
+  }
+
+  .site-footer__inner {
+    @apply grid grid-cols-1 gap-10 px-6 py-14 pb-10;
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  @media (max-width: 780px) {
+    .site-footer__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .site-footer .brand__text {
+    @apply flex flex-col font-heading text-[1.3rem] font-bold;
+    color: var(--color-cream);
+  }
+  .site-footer .brand__text small {
+    @apply mt-1 font-body text-[0.65rem] font-medium tracking-[0.08em] uppercase opacity-70;
+  }
+  .site-footer__brand p {
+    @apply mt-3.5 opacity-80;
+    max-width: 320px;
+  }
+  .site-footer h4 {
+    @apply mb-4 font-body text-[0.8rem] tracking-[0.08em] uppercase;
+    color: var(--color-gold-soft);
+  }
+  .site-footer__col ul {
+    @apply mb-5 flex list-none flex-col gap-2.5;
+  }
+  .site-footer__social {
+    @apply flex flex-wrap gap-3.5;
+  }
+  .site-footer__bottom {
+    @apply py-[18px];
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  .site-footer__bottom p {
+    @apply m-0 text-[0.8rem] opacity-70;
+  }
+}
