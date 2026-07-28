@@ -19,7 +19,7 @@ export default function HowItWorks() {
         subtitle="We know clarity matters to parents — here's exactly what happens after you reach out."
       />
 
-      <section className="section">
+       <section className="section">
         <div className="container" style={{ maxWidth: 640 }}>
           <ol className="step-list">
             {STEPS.map((step) => (

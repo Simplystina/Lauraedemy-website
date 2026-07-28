@@ -8,6 +8,7 @@ import Summer from './pages/Summer'
 import HowItWorks from './pages/HowItWorks'
 import WhyUs from './pages/WhyUs'
 import ForParents from './pages/ForParents'
+import Consultation from './pages/Consultation'
 import Tutors from './pages/Tutors'
 import Testimonials from './pages/Testimonials'
 import FAQ from './pages/FAQ'
@@ -28,6 +29,7 @@ function App() {
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/why-us" element={<WhyUs />} />
           <Route path="/for-parents" element={<ForParents />} />
+          <Route path="/consultation" element={<Consultation />} />
           <Route path="/tutors" element={<Tutors />} />
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/faq" element={<FAQ />} />

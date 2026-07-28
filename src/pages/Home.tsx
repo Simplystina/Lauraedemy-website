@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/Button'
 import WhatsAppButton from '../components/WhatsAppButton'
+import PriceTag from '../components/PriceTag'
+import { PRICING } from '../data/site'
 
 export default function Home() {
   return (
@@ -25,17 +27,23 @@ export default function Home() {
       </section>
 
       <section className="section section--alt">
+        <div className="container section-title">
+          <h2>Ongoing, Year-Round Lessons</h2>
+          <p>
+            Weekly one-on-one sessions that run right through the school
+            year — this is our core offering, available every month, not
+            just a summer extra.
+          </p>
+        </div>
         <div className="container grid grid-2">
           <div className="card" data-theme="science">
             <h3>Science &amp; Mathematics Tutoring</h3>
             <p>
-              One-on-one online lessons, exam preparation and summer support
-              for students who want to build confidence in Science and
-              Mathematics.
+              One-on-one online lessons covering GCSE, IGCSE, A-Level/AS-Level
+              (AQA, OCR, Edexcel) and the German school system, plus exam
+              preparation and help for students who are falling behind.
             </p>
-            <p className="price-tag">
-              €10 <span>/ hour</span>
-            </p>
+            <PriceTag price={PRICING.science} />
             <Link to="/programs" className="btn btn-outline">
               Learn More
             </Link>
@@ -43,12 +51,11 @@ export default function Home() {
           <div className="card" data-theme="heritage">
             <h3>Heritage Language School</h3>
             <p>
-              Fun, engaging native language lessons — Igbo, Yoruba, Efik,
-              Urhobo or any Nigerian language on request — 3 times a week.
+              Weekly native language lessons — Igbo, Yoruba, Efik, Urhobo or
+              any Nigerian language on request — so your child can actually
+              speak and understand, not just recognise a few words.
             </p>
-            <p className="price-tag">
-              €8 <span>/ hour</span>
-            </p>
+            <PriceTag price={PRICING.heritage} />
             <Link to="/programs" className="btn btn-outline">
               Learn More
             </Link>
@@ -58,12 +65,13 @@ export default function Home() {
 
       <section className="section" data-theme="science">
         <div className="container section-title">
-          <span className="eyebrow">Currently Enrolling</span>
-          <h2>Keep Learning Through the Summer</h2>
+          <span className="eyebrow">Also Available</span>
+          <h2>Summer Intensive Programs</h2>
           <p>
-            Extra Science &amp; Mathematics support, or fun heritage language
-            lessons — a great way to stay sharp, or stay connected, before the
-            new school term.
+            On top of our year-round lessons, we run a dedicated Summer
+            Programme each break — extra Science &amp; Mathematics support, or
+            fun heritage language lessons, to keep your child sharp or
+            connected before the new term.
           </p>
         </div>
         <div className="container btn-row btn-row--center">
@@ -77,18 +85,18 @@ export default function Home() {
         <div className="container section-title">
           <h2>Why Families Choose Lauraedemy</h2>
           <p>
-            Structured, one-on-one online learning designed for children
-            growing up between two worlds.
+            Weekly lessons built around your child's actual needs — not a
+            one-size-fits-all class.
           </p>
         </div>
         <div className="container">
           <ul className="check-list grid grid-3">
             <li>Private one-on-one lessons</li>
-            <li>Flexible online learning</li>
-            <li>Structured tutoring &amp; parent-friendly communication</li>
-            <li>Support for struggling students</li>
+            <li>Flexible online scheduling</li>
+            <li>Regular, honest progress updates for parents</li>
+            <li>Support for students who are falling behind</li>
             <li>Heritage &amp; identity learning</li>
-            <li>Diaspora-focused approach</li>
+            <li>Built for families raising kids outside Nigeria</li>
           </ul>
         </div>
       </section>
@@ -115,22 +123,18 @@ export default function Home() {
 
       <section className="section section--alt">
         <div className="container section-title">
-          <h2>Not Sure Where to Start?</h2>
+          <h2>Not Sure Where to Start? Book a Free Consultation</h2>
+          <p>
+            Talk to us directly about your child's current academic
+            challenges, learning gaps, or confidence — no obligation, just a
+            conversation about what would actually help.
+          </p>
         </div>
-        <div className="container" style={{ maxWidth: 640, textAlign: 'center' }}>
-          <ul className="check-list" style={{ textAlign: 'left', marginBottom: 32 }}>
-            <li>Is your child struggling with Science or Mathematics?</li>
-            <li>
-              Are you raising your child abroad and want them to learn their
-              native language?
-            </li>
-          </ul>
-          <div className="btn-row btn-row--center">
-            <WhatsAppButton>Speak With Us</WhatsAppButton>
-            <Link to="/for-parents" className="btn btn-outline">
-              See All Questions
-            </Link>
-          </div>
+        <div className="container btn-row btn-row--center">
+          <WhatsAppButton>Book a Consultation</WhatsAppButton>
+          <Link to="/consultation" className="btn btn-outline">
+            Learn More
+          </Link>
         </div>
       </section>
     </>

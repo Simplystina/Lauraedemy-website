@@ -1,5 +1,8 @@
+import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import Button from '../components/Button'
+import PriceTag from '../components/PriceTag'
+import { PRICING } from '../data/site'
 
 // TODO: confirm exact summer duration/dates and registration deadline with
 // the client — using the standard hourly pricing and a flexible-scheduling
@@ -8,9 +11,9 @@ export default function Summer() {
   return (
     <>
       <PageHero
-        eyebrow="Currently Enrolling"
+        eyebrow="Currently Enrolling — Seasonal Add-On"
         title="Summer Program"
-        subtitle="Our summer program is designed for students who need extra support in Science and Mathematics, or parents who want to prepare their children ahead of the new school term."
+        subtitle="Our summer program is designed for students who need extra support in Science and Mathematics, or parents who want to prepare their children ahead of the new school term. It runs alongside — not instead of — our year-round lessons."
       />
 
       <section className="section section--alt" data-theme="science">
@@ -35,9 +38,7 @@ export default function Summer() {
           </div>
           <div className="card">
             <h3>Pricing</h3>
-            <p className="price-tag">
-              €10 <span>/ hour</span>
-            </p>
+            <PriceTag price={PRICING.science} />
             <p>How to register: send an enquiry and we'll match your child with a tutor.</p>
             <Button to="/contact" variant="primary">
               Register Now
@@ -66,14 +67,23 @@ export default function Summer() {
           </div>
           <div className="card">
             <h3>Pricing</h3>
-            <p className="price-tag">
-              €8 <span>/ hour</span>
-            </p>
+            <PriceTag price={PRICING.heritage} />
             <p>How to register: send an enquiry and we'll match your child with a tutor.</p>
             <Button to="/contact" variant="primary">
               Register Now
             </Button>
           </div>
+        </div>
+      </section>
+
+      <section className="section section--alt">
+        <div className="container" style={{ textAlign: 'center' }}>
+          <p>
+            Looking for lessons that continue after the summer?{' '}
+            <Link to="/programs" className="btn btn-outline" style={{ marginLeft: 8 }}>
+              See Our Year-Round Programs
+            </Link>
+          </p>
         </div>
       </section>
     </>

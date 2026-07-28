@@ -15,6 +15,18 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { label: 'LinkedIn', href: LINKTREE_LINK },
 ]
 
+export interface Price {
+  eur: number
+  gbp: number
+}
+
+// Approximate GBP figures (rounded conversion) — shown alongside EUR since we
+// serve families in both the UK and mainland Europe/Germany.
+export const PRICING: Record<'science' | 'heritage', Price> = {
+  science: { eur: 10, gbp: 9 },
+  heritage: { eur: 8, gbp: 7 },
+}
+
 export interface NavLinkItem {
   label: string
   to: string
@@ -29,6 +41,7 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: 'How It Works', to: '/how-it-works' },
   { label: 'Why Us', to: '/why-us' },
   { label: 'For Parents', to: '/for-parents' },
+  { label: 'Parent Consultation', to: '/consultation' },
   { label: 'Tutors', to: '/tutors' },
   { label: 'Testimonials', to: '/testimonials' },
   { label: 'FAQ', to: '/faq' },
