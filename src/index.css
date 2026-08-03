@@ -45,14 +45,7 @@
   --bg-alt: #f0f7f2;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #201409;
-    --bg-alt: #2b1c10;
-    --text: #f7ecd9;
-    --text-soft: #d8c3a5;
-  }
-}
+
 
 @layer base {
   * {

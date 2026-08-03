@@ -250,7 +250,7 @@ export default function Programs() {
       {/* SUMMER PROGRAM CARD CALLOUT */}
       <section className="py-16 bg-(--bg)">
         <div className="max-w-6xl mx-auto px-6">
-          <div className="bg-linear-to-r from-amber-500/10 via-amber-100/50 to-amber-500/10 rounded-3xl p-8 sm:p-12 border border-amber-200/80 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="bg-gradient-to-r from-amber-500/10 via-amber-100/50 to-amber-500/10 rounded-3xl p-8 sm:p-12 border border-amber-200/80 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-3 max-w-xl text-center md:text-left">
               <span className="inline-block px-3 py-1 rounded-full bg-gold text-brown font-extrabold text-[10px] uppercase tracking-wider">
                 Seasonal Special
