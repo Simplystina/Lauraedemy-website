@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { HEADER_NAV_LINKS } from '../data/site'
-import WhatsAppButton from './WhatsAppButton'
 import logoImg from '../assets/lauraedemy-logo.jpg'
 
 export default function Header() {
@@ -49,9 +48,7 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <div className="site-nav__cta">
-            <WhatsAppButton />
-          </div>
+
         </nav>
       </div>
     </header>

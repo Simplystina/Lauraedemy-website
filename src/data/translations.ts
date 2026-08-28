@@ -10,39 +10,62 @@ export const TRANSLATIONS = {
     nav_contact: 'Contact Us',
 
     // Hero Section
-    hero_eyebrow: 'Lauraedemy Educational Consult',
-    hero_title: 'Online Science Tutoring and Heritage Language Learning for Children',
-    hero_lede: 'Lauraedemy Educational Consult provides structured one-on-one online tutoring in Science and Mathematics, as well as heritage language classes for children in the diaspora.',
+    hero_title: 'Rooted in Culture. Rising in Confidence.',
+    hero_lede: 'Personalised online learning in Science, Mathematics, and Heritage Languages for children who deserve both academic growth and a strong sense of identity.',
+    hero_supporting: 'At Lauraedemy Educational Consult, we do not believe in one-size-fits-all learning. We create warm, structured, and child-centred lessons that meet each learner where they are and help them move forward with confidence.',
     hero_enquire: 'Enquire Now',
     hero_programs: 'View Our Programs',
 
+    // Introduction Section
+    intro_eyebrow: 'Our Philosophy',
+    intro_title: 'A place where learning feels personal.',
+    intro_body: 'Every child learns differently. Some need a little more support. Some need a stronger challenge. Some need a space where they can grow academically without losing touch with who they are. Lauraedemy exists to provide that space.',
+    intro_badge: 'Child-Centred Learning',
+    intro_highlight1: 'Tailored to each child’s unique learning pace',
+    intro_highlight2: 'Academic growth & cultural identity combined',
+    intro_highlight3: 'Dedicated 1-on-1 guidance and encouragement',
+
     // Year-round Section
-    year_round_title: 'Ongoing, Year-Round Lessons',
-    year_round_subtitle: 'Weekly one-on-one sessions that run right through the school year — this is our core offering, available every month, not just a summer extra.',
+    year_round_title: 'Learning that grows with your child.',
+    year_round_subtitle: 'Our weekly one-on-one sessions are designed to support children throughout the school year, helping them stay consistent, focused, and prepared for what comes next.',
+    programs_preview_label: 'What we offer',
+    programs_preview_supporting: 'From academic support to cultural connection, our programmes are designed to help children thrive in every area that matters.',
+    tab_all: 'All Programs',
+    tab_academic: 'Science & Math',
+    tab_heritage: 'Heritage Languages',
+    tab_exam: 'Curricula & Exams',
     core_academic: 'Core Academic',
     science_math_title: 'Science & Mathematics Tutoring',
     science_math_desc: 'One-on-one online lessons covering GCSE, IGCSE, A-Level/AS-Level (AQA, OCR, Edexcel) and the German school system, plus exam preparation and help for students who are falling behind.',
     science_f1: '✓ GCSE / AQA / OCR / Edexcel Curricula',
     science_f2: '✓ Exam prep & grade improvement',
     science_f3: '✓ Weekly 1-on-1 online sessions',
-    
+
     culture_language: 'Culture & Language',
     heritage_title: 'Heritage Language School',
     heritage_desc: 'Weekly native language lessons — Igbo, Yoruba, Efik, Urhobo or any Nigerian language on request — so your child can actually speak and understand, not just recognise a few words.',
     heritage_f1: '✓ Igbo, Yoruba, Efik, Urhobo & more',
     heritage_f2: '✓ Conversational speaking & writing',
     heritage_f3: '✓ Tailored for diaspora families',
+
+    exam_prep_badge: 'Curriculum Focus',
+    exam_prep_title: 'Curriculum & Exam Mastery',
+    exam_prep_desc: 'Targeted support for GCSE, IGCSE, AQA, Edexcel, OCR, and the German school system (Gymnasium & Realschule) to build exam mastery.',
+    exam_prep_f1: '✓ UK Exam Boards & German Curricula',
+    exam_prep_f2: '✓ Tailored revision & past-paper mastery',
+    exam_prep_f3: '✓ Proven grade boosting strategies',
+    show_all_programs: 'Show all programs',
     learn_more: 'Learn More',
 
     // Summer section
     summer_badge: 'Also Available',
-    summer_title: 'Summer Intensive Programs',
-    summer_desc: 'On top of our year-round lessons, we run a dedicated Summer Programme each break — extra Science & Mathematics support, or fun heritage language lessons, to keep your child sharp or connected before the new term.',
+    summer_title: 'Make this summer count.',
+    summer_desc: 'Our Summer Programme is a chance for children to stay academically active, close learning gaps, and build momentum before the next school term begins.',
     summer_btn: 'Explore the Summer Program',
 
-    // Why Choose Us
-    why_title: 'Why Families Choose Lauraedemy',
-    why_subtitle: "Weekly lessons built around your child's actual needs — not a one-size-fits-all class.",
+    // Why Lauraedemy
+    why_title: 'More than tutoring. More than lessons. A meaningful learning experience.',
+    why_subtitle: 'We help children build confidence, strengthen understanding, and stay connected to their roots through personalised one-on-one support that is thoughtful, engaging, and effective.',
     why_p1: 'Private one-on-one lessons',
     why_p2: 'Flexible online scheduling',
     why_p3: 'Regular, honest progress updates for parents',
@@ -76,6 +99,10 @@ export const TRANSLATIONS = {
     cta_calendly_btn: 'Schedule Live on Calendly',
     cta_details_link: 'Read full consultation details',
 
+    // Final Call to Action
+    final_cta_title: 'Ready to give your child the support they deserve?',
+    final_cta_body: 'Whether you are looking for academic tutoring or heritage language learning, Lauraedemy is here to guide your child’s next step with care and confidence.',
+
     // Footer
     footer_tagline: 'Structured online tutoring for Science, Mathematics & Heritage Languages.',
     footer_company: 'Company',
@@ -99,39 +126,62 @@ export const TRANSLATIONS = {
     nav_contact: 'Kontakt',
 
     // Hero Section
-    hero_eyebrow: 'Lauraedemy Educational Consult',
-    hero_title: 'Online-Nachhilfe für Naturwissenschaften & Erbsprachen-Unterricht für Kinder',
-    hero_lede: 'Lauraedemy Educational Consult bietet strukturierten Einzel-Online-Unterricht in Naturwissenschaften und Mathematik sowie Erbsprachenunterricht für Kinder in der Diaspora.',
+    hero_title: 'Verwurzelt in Kultur. Wachsend im Selbstvertrauen.',
+    hero_lede: 'Personalisiertes Online-Lernen in Naturwissenschaften, Mathematik und Erbsprachen für Kinder, die sowohl akademisches Wachstum als auch ein starkes Identitätsgefühl verdienen.',
+    hero_supporting: 'Bei Lauraedemy Educational Consult glauben wir nicht an Einheitslösungen. Wir gestalten warmen, strukturierten und kindzentrierten Unterricht, der jedes Kind dort abholt, wo es steht, und ihm hilft, mit Zuversicht voranzukommen.',
     hero_enquire: 'Jetzt anfragen',
     hero_programs: 'Unsere Programme ansehen',
 
+    // Introduction Section
+    intro_eyebrow: 'Unsere Philosophie',
+    intro_title: 'Ein Ort, an dem Lernen persönlich ist.',
+    intro_body: 'Jedes Kind lernt anders. Manche brauchen etwas mehr Unterstützung. Manche brauchen eine größere Herausforderung. Manche brauchen einen Raum, in dem sie akademisch wachsen können, ohne den Bezug zu sich selbst zu verlieren. Lauraedemy wurde geschaffen, um diesen Raum zu bieten.',
+    intro_badge: 'Kindzentriertes Lernen',
+    intro_highlight1: 'Individuell an das Lerntempo jedes Kindes angepasst',
+    intro_highlight2: 'Akademisches Wachstum & kulturelle Identität vereint',
+    intro_highlight3: 'Engagierte 1-zu-1-Betreuung und Förderung',
+
     // Year-round Section
-    year_round_title: 'Fortlaufender Ganzjahresunterricht',
-    year_round_subtitle: 'Wöchentliche Einzelstunden, die das gesamte Schuljahr über laufen – unser Kernangebot, jeden Monat verfügbar, nicht nur im Sommer.',
+    year_round_title: 'Lernen, das mit Ihrem Kind wächst.',
+    year_round_subtitle: 'Unser wöchentlicher Einzelunterricht unterstützt Kinder das ganze Schuljahr über und hilft ihnen, konstant, fokussiert und bestens vorbereitet zu bleiben.',
+    programs_preview_label: 'Unser Angebot',
+    programs_preview_supporting: 'Von akademischer Unterstützung bis hin zur kulturellen Verbindung – unsere Programme helfen Kindern, in jedem wichtigen Bereich zu wachsen.',
+    tab_all: 'Alle Programme',
+    tab_academic: 'Naturwissenschaften & Mathe',
+    tab_heritage: 'Erbsprachen',
+    tab_exam: 'Lehrplan & Prüfungen',
     core_academic: 'Akademisches Kernangebot',
     science_math_title: 'Naturwissenschaften & Mathematik Nachhilfe',
     science_math_desc: 'Einzelunterricht online für deutsches Schulsystem (Gymnasium, Realschule), GCSE, A-Level sowie Prüfungsvorbereitung und individuelle Lernförderung.',
     science_f1: '✓ Deutsches Schulsystem / GCSE / A-Level',
     science_f2: '✓ Prüfungsvorbereitung & Notenverbesserung',
     science_f3: '✓ Wöchentliche 1-zu-1 Online-Einheiten',
-    
+
     culture_language: 'Kultur & Sprache',
     heritage_title: 'Erbsprachen-Schule',
     heritage_desc: 'Wöchentlicher muttersprachlicher Unterricht – Igbo, Yoruba, Efik, Urhobo oder jede nigerianische Sprache auf Anfrage – damit Ihr Kind die Sprache wirklich sprechen und verstehen lernt.',
     heritage_f1: '✓ Igbo, Yoruba, Efik, Urhobo & mehr',
     heritage_f2: '✓ Sprechen & Schreiben im Alltag',
     heritage_f3: '✓ Speziell für Diaspora-Familien',
+
+    exam_prep_badge: 'Curriculum & Noten',
+    exam_prep_title: 'Lehrplan- & Prüfungserfolg',
+    exam_prep_desc: 'Gezielte Vorbereitung auf GCSE, IGCSE, AQA, Edexcel, OCR sowie das deutsche Schulsystem (Gymnasium & Realschule) für nachhaltigen Lernerfolg.',
+    exam_prep_f1: '✓ Britische Curricula & deutsches Schulsystem',
+    exam_prep_f2: '✓ Gezielte Wiederholung & Altklausuren',
+    exam_prep_f3: '✓ Bewährte Strategien zur Notenverbesserung',
+    show_all_programs: 'Alle Programme ansehen',
     learn_more: 'Mehr erfahren',
 
     // Summer section
     summer_badge: 'Ebenfalls verfügbar',
-    summer_title: 'Sommer-Intensivprogramme',
-    summer_desc: 'Zusätzlich zu unserem Ganzjahresunterricht bieten wir in den Ferien spezielle Sommerkurse an – zusätzliche Unterstützung in Naturwissenschaften oder unterhaltsamen Sprachunterricht.',
+    summer_title: 'Machen Sie diesen Sommer wertvoll.',
+    summer_desc: 'Unser Sommerprogramm gibt Kindern die Chance, akademisch aktiv zu bleiben, Lernlücken zu schließen und vor dem nächsten Schuljahr an Schwung zu gewinnen.',
     summer_btn: 'Sommerprogramm entdecken',
 
-    // Why Choose Us
-    why_title: 'Warum Familien Lauraedemy wählen',
-    why_subtitle: 'Wöchentlicher Unterricht, der genau auf die Bedürfnisse Ihres Kindes zugeschnitten ist – kein Standardunterricht.',
+    // Why Lauraedemy
+    why_title: 'Mehr als Nachhilfe. Mehr als Unterricht. Eine bedeutungsvolle Lernerfahrung.',
+    why_subtitle: 'Wir helfen Kindern, Selbstvertrauen aufzubauen, ihr Verständnis zu stärken und mit ihren Wurzeln verbunden zu bleiben – durch persönliche 1-zu-1-Betreuung, die durchdacht, ansprechend und wirkungsvoll ist.',
     why_p1: 'Privater 1-zu-1 Einzelunterricht',
     why_p2: 'Flexible Online-Termingestaltung',
     why_p3: 'Regelmäßige, ehrliche Fortschrittsberichte für Eltern',
@@ -164,6 +214,10 @@ export const TRANSLATIONS = {
     cta_bullet5: 'Flexible Terminoptionen ohne Kaufzwang oder Verpflichtung',
     cta_calendly_btn: 'Live-Termin auf Calendly buchen',
     cta_details_link: 'Vollständige Beratungsdetails lesen',
+
+    // Final Call to Action
+    final_cta_title: 'Bereit, Ihrem Kind die Unterstützung zu geben, die es verdient?',
+    final_cta_body: 'Ob akademische Nachhilfe oder Erbsprachenunterricht – Lauraedemy begleitet Ihr Kind mit Sorgfalt und Zuversicht auf dem nächsten Schritt.',
 
     // Footer
     footer_tagline: 'Strukturierte Online-Nachhilfe für Naturwissenschaften, Mathematik & Erbsprachen.',

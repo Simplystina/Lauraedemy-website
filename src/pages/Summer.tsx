@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import Button from '../components/Button'
 import PriceTag from '../components/PriceTag'
@@ -11,7 +10,7 @@ export default function Summer() {
   return (
     <>
       <PageHero
-        eyebrow="Currently Enrolling — Seasonal Add-On"
+        eyebrow="Summer Programs"
         title="Summer Program"
         subtitle="Our summer program is designed for students who need extra support in Science and Mathematics, or parents who want to prepare their children ahead of the new school term. It runs alongside — not instead of — our year-round lessons."
       />
@@ -80,9 +79,7 @@ export default function Summer() {
         <div className="container" style={{ textAlign: 'center' }}>
           <p>
             Looking for lessons that continue after the summer?{' '}
-            <Link to="/programs" className="btn btn-outline" style={{ marginLeft: 8 }}>
-              See Our Year-Round Programs
-            </Link>
+            <Button to="/programs" variant="outline">See Our Year-Round Programs</Button>
           </p>
         </div>
       </section>
