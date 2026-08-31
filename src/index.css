@@ -1542,4 +1542,74 @@
       font-size: 0.98rem;
     }
   }
+
+  /* ═══════════ "How It Works" 3-step grid — responsive gutters ═══════════ */
+  .hiw-steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 3rem;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 640px) {
+    .hiw-steps {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 640px;
+      row-gap: 2.75rem;
+      column-gap: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hiw-steps {
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 1080px;
+      column-gap: 4rem;
+    }
+  }
+
+  .hiw-step {
+    position: relative;
+    max-width: 300px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hiw-step:not(:first-child)::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 4px;
+      bottom: 4px;
+      width: 1px;
+      background: rgba(59, 36, 21, 0.12);
+    }
+  }
+
+  .hiw-step__badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-contrast, #fff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    margin: 0 auto 16px;
+  }
+
+  .hiw-step__title {
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+  }
+
+  .hiw-step__desc {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
 }

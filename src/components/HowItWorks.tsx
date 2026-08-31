@@ -15,44 +15,22 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section className="section section--alt">
+    <section className="section">
       <div className="container section-title">
         <span className="eyebrow">Simple Steps</span>
         <h2>How It Works</h2>
       </div>
 
-      <div
-        className="container"
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: 32,
-          maxWidth: 980,
-        }}
-      >
-        {STEPS.map((step, i) => (
-          <div key={step.title} style={{ textAlign: 'center', position: 'relative' }}>
-            <div
-              style={{
-                width: 48,
-                height: 48,
-                borderRadius: '50%',
-                background: 'var(--accent)',
-                color: 'var(--accent-contrast, #fff)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: 700,
-                fontFamily: 'var(--font-heading)',
-                margin: '0 auto 16px',
-              }}
-            >
-              {i + 1}
+      <div className="container">
+        <div className="hiw-steps">
+          {STEPS.map((step, i) => (
+            <div key={step.title} className="hiw-step">
+              <div className="hiw-step__badge">{i + 1}</div>
+              <h3 className="hiw-step__title">{step.title}</h3>
+              <p className="hiw-step__desc">{step.desc}</p>
             </div>
-            <h3 style={{ marginBottom: 8, fontSize: '1.05rem' }}>{step.title}</h3>
-            <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem' }}>{step.desc}</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   )
