@@ -44,6 +44,7 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Programs', to: '/programs' },
+  { label: 'Group Classes', to: '/group-classes' },
   { label: 'Summer Program', to: '/summer' },
   { label: 'How It Works', to: '/how-it-works' },
   { label: 'Why Us', to: '/why-us' },
@@ -62,5 +63,6 @@ export const HEADER_NAV_LINKS: NavLinkItem[] = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
   { label: 'Programs', to: '/programs' },
+  { label: 'Group Classes', to: '/group-classes' },
   { label: 'Contact', to: '/contact' },
 ]

@@ -16,6 +16,62 @@
 
   --font-heading: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* ═══════════ Type scale — fluid clamp() tokens, single source of truth ═══════════
+     Usage: reference as CSS `var(--text-h1)` etc., or as Tailwind utilities
+     `text-h1`, `text-h2`, `text-h3`, `text-h4`, `text-body`, `text-body-lg`,
+     `text-small`, `text-button`, `text-nav`, `text-eyebrow` (paired line-height /
+     letter-spacing / font-weight apply automatically via the Tailwind utility). */
+
+  /* H1 — page hero titles. 32px → 48px. Weight: bold — the one place heavy weight is earned. */
+  --text-h1: clamp(2rem, 1.35rem + 3vw, 3rem);
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h1--font-weight: 700;
+
+  /* H2 — section titles ("How It Works", "Choose the Support..."). 24px → 32px. Weight: semibold — shouldn't compete with H1. */
+  --text-h2: clamp(1.5rem, 1.25rem + 1.15vw, 2rem);
+  --text-h2--line-height: 1.25;
+  --text-h2--letter-spacing: -0.005em;
+  --text-h2--font-weight: 600;
+
+  /* H3 — subsection/card titles. 18px → 22px. Weight: medium — a clear label, not a shout. */
+  --text-h3: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-h3--line-height: 1.35;
+  --text-h3--font-weight: 500;
+
+  /* H4 — small headers/labels above body copy. 16px → 18px. Weight: medium — distinguished by size/color, not weight. */
+  --text-h4: clamp(1rem, 0.92rem + 0.35vw, 1.125rem);
+  --text-h4--line-height: 1.4;
+  --text-h4--font-weight: 500;
+
+  /* Body — standard paragraph/description text. 15px → 16px. Weight: regular — body copy is never bold. */
+  --text-body: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --text-body--line-height: 1.65;
+  --text-body--font-weight: 400;
+
+  /* Body large — hero subtitles, lede/intro paragraphs. 16px → 18px. Weight: regular. */
+  --text-body-lg: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--font-weight: 400;
+
+  /* Small — captions, footer links, form labels, fine print. 12px → 13px. Weight: regular. */
+  --text-small: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+  --text-small--line-height: 1.5;
+  --text-small--font-weight: 400;
+
+  /* Button labels. 14px → 15px. Weight: semibold — reads as clickable without going full bold. */
+  --text-button: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --text-button--font-weight: 600;
+
+  /* Nav links. 13px → 14px. Weight: medium — lighter than headings. */
+  --text-nav: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --text-nav--font-weight: 500;
+
+  /* Eyebrow/label text, e.g. "NOT SURE WHERE TO START?". 11px → 12px. Weight: medium — letter-spacing + uppercase carry the emphasis. */
+  --text-eyebrow: clamp(0.6875rem, 0.66rem + 0.1vw, 0.75rem);
+  --text-eyebrow--font-weight: 500;
+  --text-eyebrow--letter-spacing: 0.1em;
 }
 
 /* Semantic aliases â€” swapped per-section via [data-theme] and in dark mode */
@@ -28,6 +84,31 @@
   --accent-soft: var(--color-gold-soft);
   --accent-contrast: var(--color-brown);
   --shadow: 0 10px 30px rgba(59, 36, 21, 0.12);
+
+  /* ═══════════ Spacing scale — fluid clamp() tokens, single source of truth ═══════════ */
+
+  /* Section padding tiers — assign per section based on actual content density,
+     not position. Compact: a short heading + one line of text and little else.
+     Standard: a heading + a few short items. Spacious: denser content (image
+     composites, grids, multi-item checklists) that needs room to breathe. */
+  --space-section-compact: clamp(1.75rem, 1.4rem + 2vw, 2.75rem);    /* 28px → 44px */
+  --space-section-standard: clamp(2.5rem, 1.8rem + 3vw, 4.25rem);    /* 40px → 68px */
+  --space-section-spacious: clamp(3.25rem, 2.2rem + 3.5vw, 5.5rem);  /* 52px → 88px */
+
+  /* Footer padding — its own tighter value, deliberately not one of the three tiers above. */
+  --space-section-y-sm: clamp(1.75rem, 1.3rem + 2vw, 3rem); /* 28px → 48px */
+
+  /* Gap between a heading and its subtext directly beneath it */
+  --space-content-gap: clamp(0.75rem, 0.65rem + 0.6vw, 1.125rem);   /* 12px → 18px */
+
+  /* Gap between subtext and the buttons/CTA below it */
+  --space-element-gap: clamp(1.125rem, 0.85rem + 1.4vw, 1.875rem);  /* 18px → 30px */
+
+  /* Internal padding for cards (consultation card, subjects overlay card) */
+  --space-card-padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem); /* 24px → 40px */
+
+  /* Horizontal page container padding */
+  --space-container-x: clamp(1rem, 4vw, 6rem);              /* 16px → 96px */
 }
 
 /* Science & Mathematics theme: Cream + Purple + Gold */
@@ -79,20 +160,32 @@
   h3,
   h4 {
     margin: 0;
-    margin-bottom: 0.6em;
+    margin-bottom: var(--space-content-gap);
     font-family: var(--font-heading);
-    line-height: 1.2;
     color: var(--text);
   }
 
   h1 {
-    font-size: clamp(1.9rem, 3.2vw + 1rem, 2.75rem);
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
+    font-weight: var(--text-h1--font-weight);
   }
   h2 {
-    font-size: clamp(1.5rem, 2vw + 1rem, 2.1rem);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+    font-weight: var(--text-h2--font-weight);
   }
   h3 {
-    font-size: clamp(1.15rem, 1.3vw + 0.9rem, 1.4rem);
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    font-weight: var(--text-h3--font-weight);
+  }
+  h4 {
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    font-weight: var(--text-h4--font-weight);
   }
 
   p {
@@ -115,20 +208,45 @@
 
 @layer components {
   .container {
-    @apply mx-auto w-full px-6 sm:px-8 lg:px-12;
+    @apply mx-auto w-full;
     max-width: 1180px;
+    padding-left: var(--space-container-x);
+    padding-right: var(--space-container-x);
   }
 
   .section {
-    @apply py-10 sm:py-14 lg:py-16;
+    padding-top: var(--space-section-standard);
+    padding-bottom: var(--space-section-standard);
   }
+  .section--compact {
+    padding-top: var(--space-section-compact);
+    padding-bottom: var(--space-section-compact);
+  }
+  .section--spacious {
+    padding-top: var(--space-section-spacious);
+    padding-bottom: var(--space-section-spacious);
+  }
+  /* Full-screen page heroes (Home, Programs) — deliberately NOT tied to the
+     --space-section-spacious tier, since that tier is shared/tunable for many
+     other sections. These two should always fill the viewport on load so the
+     background image dominates the screen until the user scrolls. */
+  .hero-fullscreen {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: clamp(4.5rem, 3rem + 5vw, 8rem);
+    padding-bottom: clamp(4.5rem, 3rem + 5vw, 8rem);
+  }
+
   .section--alt {
     background: var(--bg-alt);
   }
 
   .section-title {
-    @apply mx-auto mb-6 text-center sm:mb-10;
+    @apply mx-auto text-center;
     max-width: 760px;
+    margin-bottom: var(--space-element-gap);
   }
   .section-title p {
     @apply m-0;
@@ -136,7 +254,10 @@
   }
 
   .eyebrow {
-    @apply mb-3 inline-block text-[0.8rem] font-bold tracking-[0.12em] uppercase;
+    @apply mb-3 inline-block uppercase;
+    font-size: var(--text-eyebrow);
+    font-weight: var(--text-eyebrow--font-weight);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
     color: var(--accent);
   }
 
@@ -154,8 +275,8 @@
     border-radius: 50px;
     border: 2px solid transparent;
     font-family: var(--font-body);
-    font-size: 0.9rem;
-    font-weight: 700;
+    font-size: var(--text-button);
+    font-weight: var(--text-button--font-weight);
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
@@ -286,7 +407,8 @@
   }
 
   .card {
-    @apply rounded-[14px] p-8;
+    @apply rounded-[14px];
+    padding: var(--space-card-padding);
     background: var(--bg);
     border: 1px solid rgba(59, 36, 21, 0.1);
     box-shadow: var(--shadow);
@@ -343,10 +465,10 @@
   .card__badge {
     align-self: flex-start;
     display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: var(--text-eyebrow);
+    font-weight: var(--text-eyebrow--font-weight);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--text-eyebrow--letter-spacing);
     padding: 5px 14px;
     border-radius: 50px;
     background: var(--bg-alt);
@@ -370,9 +492,10 @@
   }
 
   .card__features li {
-    font-size: 0.9rem;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     color: var(--text-soft);
-    font-weight: 500;
+    font-weight: var(--text-body--font-weight);
   }
 
   .card__footer {
@@ -444,7 +567,8 @@
   }
 
   .note {
-    @apply text-[0.85rem];
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
     color: var(--text-soft);
   }
 
@@ -459,7 +583,8 @@
     @apply sm:col-span-2;
   }
   .form-field label {
-    @apply text-[0.9rem] font-semibold;
+    font-size: var(--text-small);
+    font-weight: var(--text-small--font-weight);
   }
 
   .form-field input,
@@ -480,7 +605,9 @@
     @apply flex flex-wrap gap-3;
   }
   .checkbox-group label {
-    @apply flex items-center gap-2 text-[0.95rem] font-medium;
+    @apply flex items-center gap-2;
+    font-size: var(--text-body);
+    font-weight: var(--text-body--font-weight);
   }
 
   .radio-group {
@@ -501,13 +628,18 @@
   }
 
   .hero {
-    @apply pt-12 pb-8 text-center sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-16;
+    @apply text-center;
+    padding-top: var(--space-section-compact);
+    padding-bottom: var(--space-section-compact);
   }
   .hero .lede,
   .lede {
-    @apply mx-auto mb-8 text-base sm:text-[1.15rem];
+    @apply mx-auto;
+    font-size: var(--text-body-lg);
+    line-height: var(--text-body-lg--line-height);
     max-width: 680px;
     color: var(--text-soft);
+    margin-bottom: var(--space-element-gap);
   }
 
   .faq-item {
@@ -515,7 +647,9 @@
     border-bottom: 1px solid rgba(59, 36, 21, 0.15);
   }
   .faq-question {
-    @apply flex w-full cursor-pointer items-center justify-between gap-4 border-none bg-transparent p-0 text-left text-[1.05rem] font-bold;
+    @apply flex w-full cursor-pointer items-center justify-between gap-4 border-none bg-transparent p-0 text-left;
+    font-size: var(--text-h4);
+    font-weight: var(--text-h4--font-weight);
     color: var(--text);
   }
   .faq-icon {
@@ -612,7 +746,9 @@
     @apply flex list-none flex-wrap items-center gap-1;
   }
   .site-nav a {
-    @apply text-[0.88rem] font-medium no-underline;
+    @apply no-underline;
+    font-size: var(--text-nav);
+    font-weight: var(--text-nav--font-weight);
     color: var(--color-brown-soft);
     padding: 0.4rem 0.75rem;
     position: relative;
@@ -646,7 +782,7 @@
     transform: scaleX(1);
   }
   .site-nav__cta .btn {
-    @apply px-5 py-2.5 text-[0.85rem];
+    @apply px-5 py-2.5;
   }
   .site-nav__cta-btn {
     @apply no-underline;
@@ -737,7 +873,9 @@
     max-width: 320px;
   }
   .site-footer h4 {
-    @apply mb-4 text-[0.8rem] tracking-[0.08em] uppercase;
+    @apply mb-4 uppercase;
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
     font-family: var(--font-body);
     color: var(--color-gold-soft);
   }
@@ -752,7 +890,8 @@
     border-top: 1px solid rgba(255, 255, 255, 0.15);
   }
   .site-footer__bottom p {
-    @apply m-0 text-[0.8rem] opacity-70;
+    @apply m-0 opacity-70;
+    font-size: var(--text-small);
   }
 
   /* Hero Overlay Card */
@@ -812,42 +951,10 @@
     border-radius: 50px;
     border: 1px solid rgba(255, 255, 255, 0.22);
     display: inline-block;
-    font-weight: 600;
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
+    font-weight: var(--text-eyebrow--font-weight);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
     text-transform: uppercase;
-  }
-
-  .hero-title {
-    color: #ffffff !important;
-    font-weight: 700 !important;
-    font-size: clamp(1.6rem, 3.2vw + 0.6rem, 2.7rem);
-    line-height: 1.22;
-    letter-spacing: -0.01em;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-    max-width: 650px;
-  }
-
-  .hero-lede {
-    color: rgba(255, 255, 255, 0.9) !important;
-    font-weight: 400 !important;
-    font-size: clamp(0.9rem, 1.4vw + 0.45rem, 1.05rem);
-    line-height: 1.65;
-    letter-spacing: 0.01em;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
-    max-width: 580px;
-  }
-
-  .hero-supporting {
-    color: rgba(255, 255, 255, 0.78) !important;
-    font-weight: 400 !important;
-    font-size: clamp(0.8rem, 1vw + 0.45rem, 0.9rem);
-    line-height: 1.6;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
-    max-width: 600px;
-    margin: 0 auto 1.5rem;
   }
 
   .btn-hero-outline {
@@ -984,7 +1091,7 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 6px;
-    font-size: 0.88rem;
+    font-size: var(--text-body);
   }
 
   .online-badge {
@@ -997,10 +1104,10 @@
   }
 
   .whatsapp-fab-tooltip-text {
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     margin: 0;
     color: var(--text-soft);
-    line-height: 1.45;
+    line-height: var(--text-small--line-height);
   }
 
   .text-left {
@@ -1021,10 +1128,10 @@
   }
   .summer-highlight-badge {
     display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 700;
+    font-size: var(--text-eyebrow);
+    font-weight: var(--text-eyebrow--font-weight);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--text-eyebrow--letter-spacing);
     background: var(--color-science-soft);
     color: #ffffff;
     padding: 4px 14px;
@@ -1032,9 +1139,7 @@
     margin-bottom: 0.8rem;
   }
   .summer-highlight-card h3 {
-    font-size: 1.35rem;
     margin-bottom: 1.2rem;
-    color: var(--text);
   }
   .summer-highlight-list {
     list-style: none;
@@ -1059,12 +1164,13 @@
   }
   .summer-highlight-list strong {
     display: block;
-    font-size: 0.95rem;
+    font-size: var(--text-body);
     color: var(--text);
     margin-bottom: 2px;
   }
   .summer-highlight-list p {
-    font-size: 0.85rem;
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
     color: var(--text-soft);
     margin: 0;
   }
@@ -1096,7 +1202,7 @@
   .why-showcase {
     position: relative;
     overflow: hidden;
-    padding: clamp(3.5rem, 6vw, 6rem) 0;
+    padding: var(--space-section-standard) 0;
     background: var(--bg-alt);
   }
 
@@ -1161,8 +1267,8 @@
 
   .why-showcase__subtitle {
     color: var(--text-soft);
-    font-size: 1.02rem;
-    line-height: 1.7;
+    font-size: var(--text-body-lg);
+    line-height: var(--text-body-lg--line-height);
     margin: 0;
   }
 
@@ -1233,20 +1339,15 @@
   }
 
   .why-showcase__item-text {
-    font-size: 1rem;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     color: var(--text);
     font-weight: 500;
-    line-height: 1.5;
   }
 
   /* ═══════════ "Book a Free Consultation" CTA — editorial redesign ═══════════ */
   .consultation-cta {
-    padding: 48px 16px 64px;
-  }
-  @media (min-width: 640px) {
-    .consultation-cta {
-      padding: 64px 24px 80px;
-    }
+    padding: var(--space-section-spacious) var(--space-container-x);
   }
 
   .consultation-cta__card {
@@ -1254,7 +1355,7 @@
     max-width: 1024px;
     margin: 0 auto;
     border-radius: 28px;
-    padding: clamp(2rem, 4vw, 3.5rem);
+    padding: var(--space-card-padding);
     background: var(--color-brown);
     border: 1px solid rgba(217, 164, 65, 0.3);
     box-shadow: 0 25px 60px rgba(59, 36, 21, 0.35);
@@ -1263,14 +1364,15 @@
 
   .consultation-cta__pattern {
     position: absolute;
-    top: 0;
-    right: 0;
-    width: 220px;
-    height: 220px;
-    opacity: 0.07;
-    background-image:
-      repeating-linear-gradient(45deg, var(--color-gold) 0 2px, transparent 2px 14px),
-      repeating-linear-gradient(-45deg, var(--color-gold) 0 2px, transparent 2px 14px);
+    inset: 0;
+    opacity: 0.06;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--color-gold) 0px,
+      var(--color-gold) 2px,
+      transparent 2px,
+      transparent 28px
+    );
     pointer-events: none;
   }
 
@@ -1300,18 +1402,19 @@
 
   .consultation-cta__eyebrow {
     display: block;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+    font-size: var(--text-eyebrow);
+    font-weight: var(--text-eyebrow--font-weight);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
     text-transform: uppercase;
     color: var(--color-gold);
     margin-bottom: 10px;
   }
 
   .consultation-cta__title {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: clamp(1.5rem, 2vw + 1rem, 2.1rem);
+    font-weight: var(--text-h2--font-weight);
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
     color: #fff;
     margin: 0 0 28px;
   }
@@ -1330,10 +1433,10 @@
     gap: 12px;
     padding: 14px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 0.92rem;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     color: rgba(255, 255, 255, 0.85);
     font-weight: 500;
-    line-height: 1.5;
   }
   .consultation-cta__item:first-child {
     padding-top: 0;
@@ -1377,8 +1480,8 @@
     border-radius: 999px;
     background: var(--color-gold);
     color: var(--color-brown);
-    font-weight: 700;
-    font-size: 0.98rem;
+    font-weight: var(--text-button--font-weight);
+    font-size: var(--text-button);
     box-shadow: 0 10px 28px rgba(217, 164, 65, 0.35);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
@@ -1394,7 +1497,7 @@
     padding: 10px 6px;
     color: rgba(255, 255, 255, 0.55);
     font-weight: 600;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
     transition: color 0.2s ease;
   }
   .consultation-cta__secondary:hover {
@@ -1406,7 +1509,7 @@
     align-items: center;
     gap: 6px;
     margin-top: 18px;
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     font-weight: 600;
     color: rgba(255, 255, 255, 0.45);
     transition: color 0.2s ease;
@@ -1423,6 +1526,201 @@
     .consultation-cta__primary,
     .consultation-cta__secondary {
       justify-content: center;
+    }
+  }
+
+  /* ═══════════ Group Classes — pathway cards (purple → green blend) ═══════════ */
+  .pathway-card--blend {
+    border-color: transparent;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      linear-gradient(
+        150deg,
+        rgba(107, 63, 160, 0.45) 0%,
+        rgba(59, 36, 21, 0.1) 45%,
+        rgba(47, 111, 78, 0.55) 100%
+      ) border-box;
+  }
+  .pathway-card--blend:hover {
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      linear-gradient(
+        150deg,
+        var(--color-science) 0%,
+        rgba(59, 36, 21, 0.15) 45%,
+        var(--color-heritage) 100%
+      ) border-box;
+  }
+
+  /* Faint corner washes and grid pattern in the card's own accent
+     (purple on science cards, green on heritage via [data-theme]) — kept faint so text stays legible */
+  .pathway-card__wash {
+    position: absolute;
+    width: 85%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--accent) 15%, transparent),
+      transparent 60%
+    );
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    opacity: 0.85;
+  }
+  .pathway-card__wash--top {
+    top: -40%;
+    right: -35%;
+  }
+  .pathway-card__wash--bottom {
+    bottom: -40%;
+    left: -35%;
+  }
+
+  /* Full-card grid: fine lines every 22px with a dot on every second intersection,
+     faded out towards the centre so it frames the content rather than sitting behind it */
+  .pathway-card__grid {
+    --grid-line: color-mix(in srgb, var(--accent) 14%, transparent);
+    --grid-dot: color-mix(in srgb, var(--accent) 45%, transparent);
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, var(--grid-dot) 1.2px, transparent 1.6px),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 44px 44px, 22px 22px, 22px 22px;
+    background-position: -0.5px -0.5px, 0 0, 0 0;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, transparent 30%, #000 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, transparent 30%, #000 100%);
+    opacity: 0.7;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .pathway-card--blend:hover .pathway-card__wash,
+  .pathway-card--blend:hover .pathway-card__grid {
+    opacity: 1;
+  }
+
+  .pathway-card--blend > :not(.pathway-card__wash):not(.pathway-card__grid) {
+    position: relative;
+  }
+
+  /* ═══════════ Group Classes closing CTA — shares the consultation-cta stripe texture ═══════════ */
+  .group-cta {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-brown);
+    padding: var(--space-section-standard) var(--space-container-x);
+    text-align: center;
+  }
+
+  .group-cta__content {
+    position: relative;
+    z-index: 1;
+    max-width: 36rem;
+    margin: 0 auto;
+  }
+
+  .group-cta__seats {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 10px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 164, 65, 0.35);
+    background: rgba(217, 164, 65, 0.08);
+    font-size: var(--text-eyebrow);
+    font-weight: var(--text-eyebrow--font-weight);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .group-cta__dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .group-cta__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-gold);
+  }
+
+  .group-cta__title {
+    font-size: var(--text-h2);
+    font-weight: var(--text-h2--font-weight);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+    color: #fff;
+    margin: 0 0 12px;
+  }
+
+  .group-cta__text {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    color: rgba(255, 250, 240, 0.72);
+    margin: 0 auto 28px;
+  }
+
+  .group-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .group-cta__primary,
+  .group-cta__secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 999px;
+    font-size: var(--text-button);
+    font-weight: var(--text-button--font-weight);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .group-cta__primary:hover,
+  .group-cta__secondary:hover {
+    transform: translateY(-2px);
+  }
+
+  .group-cta__primary {
+    background: var(--color-gold);
+    color: var(--color-brown);
+    border: 1px solid var(--color-gold);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+  .group-cta__primary:hover {
+    background: #e8ac2e;
+    border-color: #e8ac2e;
+  }
+
+  .group-cta__secondary {
+    background: transparent;
+    color: var(--color-cream);
+    border: 1px solid rgba(255, 250, 240, 0.35);
+  }
+  .group-cta__secondary:hover {
+    background: rgba(255, 250, 240, 0.06);
+    border-color: var(--color-gold);
+  }
+
+  .group-cta__wa-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-whatsapp);
+  }
+
+  @media (max-width: 640px) {
+    .group-cta__actions {
+      flex-direction: column;
+      align-items: stretch;
     }
   }
 
@@ -1464,9 +1762,9 @@
 
   .trivia-card__eyebrow {
     display: block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+    font-size: var(--text-eyebrow);
+    font-weight: var(--text-eyebrow--font-weight);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
     text-transform: uppercase;
     color: var(--color-gold);
     margin-bottom: 10px;
@@ -1476,7 +1774,7 @@
   .trivia-card__fact {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: var(--text-h4);
     line-height: 1.5;
     color: var(--text);
     margin: 0;
@@ -1515,7 +1813,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     font-weight: 700;
     color: var(--color-terracotta);
     background: none;
@@ -1537,9 +1835,6 @@
     }
     .trivia-card__eyebrow {
       padding-right: 44px;
-    }
-    .trivia-card__fact {
-      font-size: 0.98rem;
     }
   }
 
@@ -1604,12 +1899,12 @@
 
   .hiw-step__title {
     margin-bottom: 8px;
-    font-size: 1.05rem;
+    font-size: var(--text-body);
   }
 
   .hiw-step__desc {
     color: var(--text-soft);
-    font-size: 0.9rem;
-    line-height: 1.6;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
   }
 }

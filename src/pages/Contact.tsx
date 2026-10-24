@@ -6,7 +6,7 @@ import {
   WHATSAPP_LINK,
 } from '../data/site'
 
-const PROGRAM_OPTIONS = ['Science', 'Mathematics', 'Heritage Language']
+const PROGRAM_OPTIONS = ['Science', 'Mathematics', 'Heritage Language', 'UK Group Classes']
 
 type SummerProgramChoice = 'Yes' | 'No'
 type FormStatus = 'idle' | 'sending' | 'success' | 'error'
@@ -114,26 +114,26 @@ export default function Contact() {
   return (
     <>
       {/* ══════════ HERO: intent + options (left) / live form or calendly (right) ══════════ */}
-      <section className="py-14 sm:py-20 lg:py-24" style={{ background: 'var(--bg)' }}>
+      <section className="section--spacious" style={{ background: 'var(--bg)' }}>
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* LEFT: pitch + the two ways to connect, together */}
             <div className="lg:col-span-5">
               <span className="eyebrow">Let's Talk About Your Child's Learning</span>
-              <h1 className="font-heading font-extrabold leading-tight" style={{ color: 'var(--text)', fontSize: 'clamp(1.9rem, 2.5vw + 1.2rem, 2.75rem)', marginBottom: 20 }}>
+              <h2 className="font-heading text-h2" style={{ color: 'var(--text)' }}>
                 Let's find the right learning path for your child.
-              </h1>
-              <p style={{ color: 'var(--text-soft)', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: 16 }}>
+              </h2>
+              <p className="text-body-sm" style={{ color: 'var(--text-soft)', marginBottom: 'var(--space-content-gap)' }}>
                 Whether you're exploring personalised tutoring, heritage language learning, or
                 simply want to understand where your child could benefit most, we'd love to
                 hear from you.
               </p>
-              <p style={{ color: 'var(--accent)', fontSize: '0.95rem', fontWeight: 600, marginBottom: 36 }}>
+              <p className="text-body-sm" style={{ color: 'var(--accent)', marginBottom: 'var(--space-element-gap)' }}>
                 No pressure. Just a conversation about what your child needs.
               </p>
 
-              <h2 style={{ fontSize: '1.1rem', marginBottom: 4 }}>How would you like to connect?</h2>
-              <p style={{ color: 'var(--text-soft)', fontSize: '0.85rem', marginBottom: 20 }}>
+              <h2 className="text-h4" style={{ marginBottom: 4 }}>How would you like to connect?</h2>
+              <p className="text-small" style={{ color: 'var(--text-soft)', marginBottom: 'var(--space-element-gap)' }}>
                 Choose an option — it'll open right alongside, no scrolling needed.
               </p>
 
@@ -149,11 +149,11 @@ export default function Contact() {
                   border: `1px solid ${revealed === 'calendly' ? 'var(--accent)' : 'rgba(59,36,21,0.12)'}`,
                 }}
               >
-                <span style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--accent)', marginBottom: 4 }}>
+                <span className="text-eyebrow" style={{ display: 'block', color: 'var(--accent)', marginBottom: 4 }}>
                   01 — BOOK A CONSULTATION
                 </span>
                 <span style={{ display: 'block', fontWeight: 700, marginBottom: 2 }}>Prefer to talk things through?</span>
-                <span style={{ display: 'block', color: 'var(--text-soft)', fontSize: '0.85rem' }}>
+                <span className="text-small" style={{ display: 'block', color: 'var(--text-soft)' }}>
                   Schedule a consultation at a time that works for you.
                 </span>
               </button>
@@ -169,11 +169,11 @@ export default function Contact() {
                   border: `1px solid ${revealed === 'form' ? 'var(--accent)' : 'rgba(59,36,21,0.12)'}`,
                 }}
               >
-                <span style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--accent)', marginBottom: 4 }}>
+                <span className="text-eyebrow" style={{ display: 'block', color: 'var(--accent)', marginBottom: 4 }}>
                   02 — SEND AN ENQUIRY
                 </span>
                 <span style={{ display: 'block', fontWeight: 700, marginBottom: 2 }}>Have a question first?</span>
-                <span style={{ display: 'block', color: 'var(--text-soft)', fontSize: '0.85rem' }}>
+                <span className="text-small" style={{ display: 'block', color: 'var(--text-soft)' }}>
                   Send us a message and we'll get back to you with the information you need.
                 </span>
               </button>
@@ -185,9 +185,9 @@ export default function Contact() {
                 <span className="eyebrow" style={{ marginBottom: 6 }}>
                   {revealed === 'calendly' ? 'Step 2 — Schedule Your Time' : 'Step 2 — Your Details'}
                 </span>
-                <h2 className="font-heading font-bold" style={{ margin: 0, fontSize: '1.4rem', color: 'var(--text)' }}>
+                <h3 className="font-heading text-h3" style={{ margin: 0, color: 'var(--text)' }}>
                   {revealed === 'calendly' ? 'Book Your Consultation' : 'Send Us Your Enquiry'}
-                </h2>
+                </h3>
               </div>
 
               {revealed === 'calendly' && (
@@ -307,8 +307,8 @@ export default function Contact() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.15 4.199 4.256-1.116z"/></svg>
             </div>
             <div style={{ flex: 1 }}>
-              <h3 style={{ fontSize: '1.05rem', marginBottom: 4 }}>Quick questions? We're happy to chat.</h3>
-              <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem', margin: 0 }}>For quick support, questions, and initial enquiries.</p>
+              <h3 className="text-h4" style={{ marginBottom: 4 }}>Quick questions? We're happy to chat.</h3>
+              <p className="text-body" style={{ color: 'var(--text-soft)', margin: 0 }}>For quick support, questions, and initial enquiries.</p>
             </div>
             <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ flexShrink: 0, whiteSpace: 'nowrap' }}>
               Chat on WhatsApp
@@ -321,8 +321,8 @@ export default function Contact() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
             </div>
             <div style={{ flex: 1 }}>
-              <h3 style={{ fontSize: '1.05rem', marginBottom: 4 }}>Prefer to write to us?</h3>
-              <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem', margin: 0 }}>
+              <h3 className="text-h4" style={{ marginBottom: 4 }}>Prefer to write to us?</h3>
+              <p className="text-body" style={{ color: 'var(--text-soft)', margin: 0 }}>
                 For detailed enquiries, registration questions, or anything you'd like to explain in writing —{' '}
                 <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--accent)', fontWeight: 600 }}>{CONTACT_EMAIL}</a>
               </p>
@@ -338,8 +338,8 @@ export default function Contact() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
             </div>
             <div style={{ flex: 1 }}>
-              <h3 style={{ fontSize: '1.05rem', marginBottom: 4 }}>Ready to explore your child's options?</h3>
-              <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem', margin: 0 }}>
+              <h3 className="text-h4" style={{ marginBottom: 4 }}>Ready to explore your child's options?</h3>
+              <p className="text-body" style={{ color: 'var(--text-soft)', margin: 0 }}>
                 Book a consultation and let's talk about the learning experience that would
                 best support your child.
               </p>
@@ -352,11 +352,11 @@ export default function Contact() {
       </section>
 
       {/* ══════════ WHERE WE SUPPORT FAMILIES ══════════ */}
-      <section className="section section--alt">
+      <section className="section section--compact section--alt">
         <div className="container" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 32, alignItems: 'center', maxWidth: 920 }}>
           <div className="grid grid-2" style={{ alignItems: 'center', gap: 40 }}>
             <div>
-              <h2 style={{ marginBottom: 12 }}>Learning Support, Wherever You Are</h2>
+              <h3 style={{ marginBottom: 12 }}>Learning Support, Wherever You Are</h3>
               <p style={{ color: 'var(--text-soft)', margin: 0 }}>
                 We support families across the UK, Germany, Europe, and the wider diaspora
                 through flexible online learning.
@@ -416,15 +416,15 @@ export default function Contact() {
               >
                 {step.n}
               </span>
-              <h3 style={{ fontSize: '1.05rem', marginBottom: 8 }}>{step.title}</h3>
-              <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem' }}>{step.desc}</p>
+              <h3 className="text-h4" style={{ marginBottom: 8 }}>{step.title}</h3>
+              <p className="text-body" style={{ color: 'var(--text-soft)' }}>{step.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* ══════════ REASSURANCE ══════════ */}
-      <section className="section section--alt">
+      <section className="section section--compact section--alt">
         <div className="container" style={{ maxWidth: 640, textAlign: 'center' }}>
           <p className="quote" style={{ display: 'inline-block', textAlign: 'left' }}>
             Every child's learning journey is different. That's why our first conversation
@@ -436,8 +436,8 @@ export default function Contact() {
       {/* ══════════ FINAL CTA ══════════ */}
       <section className="section" style={{ textAlign: 'center' }}>
         <div className="container" style={{ maxWidth: 560 }}>
-          <h2 style={{ marginBottom: 12 }}>Ready to Take the Next Step?</h2>
-          <p style={{ color: 'var(--text-soft)', marginBottom: 32 }}>
+          <h2>Ready to Take the Next Step?</h2>
+          <p className="text-body-lg" style={{ color: 'var(--text-soft)', marginBottom: 'var(--space-element-gap)' }}>
             Let's talk about how Lauraedemy can support your child's learning and confidence.
           </p>
           <div className="flex flex-wrap justify-center gap-4">

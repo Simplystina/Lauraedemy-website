@@ -16,8 +16,8 @@ export default function Footer() {
   const [langOpen, setLangOpen] = useState(false)
 
   return (
-    <footer className="w-full bg-brown text-[#FAF6F0] pt-8 pb-14 sm:pb-12 md:pt-10 md:pb-14 border-t border-white/10">
-      <div className="w-full px-6 md:px-12 lg:px-16">
+    <footer className="w-full bg-brown text-[#FAF6F0] border-t border-white/10" style={{ paddingTop: 'var(--space-section-y-sm)', paddingBottom: 'var(--space-section-y-sm)' }}>
+      <div className="w-full" style={{ paddingLeft: 'var(--space-container-x)', paddingRight: 'var(--space-container-x)' }}>
 
         {/* TOP ROW: Logo & Tagline — both left-aligned, spread across the row */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5 pb-5">
@@ -28,16 +28,16 @@ export default function Footer() {
               className="w-10 h-10 rounded-sm object-contain shadow-md border group-hover:scale-105 transition-transform duration-200"
             />
             <div className="flex flex-col">
-              <span className="font-extrabold font-heading text-xl text-white leading-tight">
+              <span className="font-extrabold font-heading text-h3 text-white leading-tight">
                 Lauraedemy
               </span>
-              <span className="text-[11px] font-semibold text-gold tracking-wide uppercase">
+              <span className="text-eyebrow text-gold uppercase">
                 Educational Consult
               </span>
             </div>
           </Link>
 
-          <p className="text-xs sm:text-sm text-stone-300 font-medium max-w-md text-left leading-relaxed">
+          <p className="text-small text-stone-300 max-w-md text-left">
             {t('footer_tagline')}
           </p>
         </div>
@@ -47,10 +47,10 @@ export default function Footer() {
 
           {/* Col 1: Company */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-gold mb-3">
+            <h4 className="text-eyebrow uppercase text-gold mb-3">
               {t('footer_company')}
             </h4>
-            <ul className="space-y-2.5 text-xs font-medium text-stone-300">
+            <ul className="space-y-2.5 text-small text-stone-300">
               <li>
                 <Link to="/about" className="hover:text-gold transition-colors">
                   About Us
@@ -86,10 +86,10 @@ export default function Footer() {
 
           {/* Col 2: Navigation */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-gold mb-3">
+            <h4 className="text-eyebrow uppercase text-gold mb-3">
               {t('footer_navigation')}
             </h4>
-            <ul className="space-y-2.5 text-xs font-medium text-stone-300">
+            <ul className="space-y-2.5 text-small text-stone-300">
               <li>
                 <Link to="/programs" className="hover:text-gold transition-colors">
                   Science &amp; Mathematics
@@ -98,6 +98,11 @@ export default function Footer() {
               <li>
                 <Link to="/programs" className="hover:text-gold transition-colors">
                   Heritage Languages
+                </Link>
+              </li>
+              <li>
+                <Link to="/group-classes" className="hover:text-gold transition-colors">
+                  UK Group Classes
                 </Link>
               </li>
               <li>
@@ -120,10 +125,10 @@ export default function Footer() {
 
           {/* Col 3: Contact */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-gold mb-3">
+            <h4 className="text-eyebrow uppercase text-gold mb-3">
               {t('footer_contact')}
             </h4>
-            <ul className="space-y-2.5 text-xs font-medium text-stone-300">
+            <ul className="space-y-2.5 text-small text-stone-300">
               <li>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
@@ -172,7 +177,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => setLangOpen((v) => !v)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 transition-all text-xs font-bold text-white shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 transition-all text-small font-bold text-white shadow-xs cursor-pointer"
               aria-haspopup="true"
               aria-expanded={langOpen}
             >
@@ -193,14 +198,14 @@ export default function Footer() {
                     setLanguage('en')
                     setLangOpen(false)
                   }}
-                  className={`flex items-center justify-between w-full px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  className={`flex items-center justify-between w-full px-3 py-2 rounded-xl text-small font-bold transition-colors cursor-pointer ${
                     language === 'en'
                       ? 'bg-gold text-brown'
                       : 'text-stone-200 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <span>English</span>
-                  {language === 'en' && <span className="text-brown font-extrabold text-xs">✓</span>}
+                  {language === 'en' && <span className="text-brown font-extrabold text-small">✓</span>}
                 </button>
                 <button
                   type="button"
@@ -208,14 +213,14 @@ export default function Footer() {
                     setLanguage('de')
                     setLangOpen(false)
                   }}
-                  className={`flex items-center justify-between w-full px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  className={`flex items-center justify-between w-full px-3 py-2 rounded-xl text-small font-bold transition-colors cursor-pointer ${
                     language === 'de'
                       ? 'bg-gold text-brown'
                       : 'text-stone-200 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <span>Deutsch</span>
-                  {language === 'de' && <span className="text-brown font-extrabold text-xs">✓</span>}
+                  {language === 'de' && <span className="text-brown font-extrabold text-small">✓</span>}
                 </button>
               </div>
             )}
@@ -273,7 +278,7 @@ export default function Footer() {
         </div>
 
         {/* BOTTOM ROW: Copyright & Legal Links — extra right clearance keeps this clear of the fixed WhatsApp button */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 text-xs font-medium text-stone-400 sm:pr-24 lg:pr-28">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 text-small text-stone-400 sm:pr-24 lg:pr-28">
           <p className="m-0">
             &copy; {new Date().getFullYear()} Lauraedemy Educational Consult. {t('footer_rights')}
           </p>

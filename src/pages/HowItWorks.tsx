@@ -94,7 +94,7 @@ export default function HowItWorks() {
       />
 
       {/* Main Process Section */}
-      <section className="py-20 bg-(--bg) relative overflow-hidden">
+      <section className="section bg-(--bg) relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-6">
           
           {/* Top Visual Banner Composite */}
@@ -110,15 +110,15 @@ export default function HowItWorks() {
                   <div className="absolute inset-0 bg-linear-to-t from-brown/40 via-transparent to-transparent" />
                 </div>
 
-                <div className="absolute top-6 -right-3 sm:-right-6 bg-gold text-brown font-bold text-xs px-4 py-2 rounded-full shadow-lg border border-white/80">
+                <div className="absolute top-6 -right-3 sm:-right-6 bg-gold text-brown text-eyebrow px-4 py-2 rounded-full shadow-lg border border-white/80">
                   <span>Simple 6-Step Journey</span>
                 </div>
 
                 <div className="absolute -bottom-6 -left-3 sm:-left-6 w-64 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border border-[rgba(59,36,21,0.12)]">
-                  <span className="text-xs font-bold text-brown block mb-1">
+                  <span className="text-eyebrow text-brown block mb-1">
                     Family-First Quality
                   </span>
-                  <p className="text-xs text-brown-soft leading-relaxed">
+                  <p className="text-small text-brown-soft">
                     Designed specifically for parents seeking structured academic support &amp; heritage language immersion.
                   </p>
                 </div>
@@ -126,23 +126,23 @@ export default function HowItWorks() {
             </div>
 
             <div className="lg:col-span-7">
-              <span className="text-xs font-bold uppercase tracking-widest text-gold mb-2 block">
+              <span className="text-eyebrow uppercase text-gold mb-2 block">
                 Structured &amp; Personalised
               </span>
-              <h2 className="text-3xl font-bold font-heading text-(--text) mb-4">
+              <h2 className="text-h2 font-heading text-(--text) mb-4">
                 Designed Around Your Family's Schedule
               </h2>
-              <p className="text-sm text-(--text-soft) leading-relaxed mb-6">
+              <p className="text-body text-(--text-soft) mb-6">
                 At Lauraedemy, we take out all the stress of finding qualified tutors. From curriculum alignment to progress monitoring, our 6-step framework guarantees consistency and excellence.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-(--bg-alt) border border-[rgba(59,36,21,0.1)]">
-                  <div className="text-lg font-bold text-gold mb-1">1-on-1 Personalised</div>
-                  <div className="text-xs text-(--text-soft)">Focused attention tailored to your child's pace.</div>
+                  <div className="text-h4 text-gold mb-1">1-on-1 Personalised</div>
+                  <div className="text-small text-(--text-soft)">Focused attention tailored to your child's pace.</div>
                 </div>
                 <div className="p-4 rounded-xl bg-(--bg-alt) border border-[rgba(59,36,21,0.1)]">
-                  <div className="text-lg font-bold text-gold mb-1">Parent Visibility</div>
-                  <div className="text-xs text-(--text-soft)">Regular updates after every session.</div>
+                  <div className="text-h4 text-gold mb-1">Parent Visibility</div>
+                  <div className="text-small text-(--text-soft)">Regular updates after every session.</div>
                 </div>
               </div>
             </div>
@@ -167,22 +167,22 @@ export default function HowItWorks() {
                     </span>
                   </div>
 
-                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-gold/10 text-gold mb-3">
+                  <span className="inline-block text-eyebrow uppercase px-3 py-1 rounded-full bg-gold/10 text-gold mb-3">
                     {step.badge}
                   </span>
 
-                  <h3 className="text-xl font-bold font-heading text-(--text) mb-3">
+                  <h3 className="text-h3 font-heading text-(--text) mb-3">
                     {step.title}
                   </h3>
 
-                  <p className="text-xs text-(--text-soft) leading-relaxed mb-5">
+                  <p className="text-body text-(--text-soft) mb-5">
                     {step.description}
                   </p>
                 </div>
 
                 <div className="pt-4 border-t border-[rgba(59,36,21,0.08)] space-y-1.5">
                   {step.highlights.map((item) => (
-                    <div key={item} className="flex items-center gap-2 text-xs font-medium text-(--text)">
+                    <div key={item} className="flex items-center gap-2 text-small text-(--text)">
                       <span className="text-gold font-bold">✓</span> {item}
                     </div>
                   ))}
@@ -195,15 +195,15 @@ export default function HowItWorks() {
       </section>
 
       {/* Consultation CTA Banner */}
-      <section className="py-16 bg-(--bg-alt) border-t border-[rgba(59,36,21,0.1)]">
+      <section className="section bg-(--bg-alt) border-t border-[rgba(59,36,21,0.1)]">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <span className="text-xs font-bold uppercase tracking-widest text-gold mb-2 block">
+          <span className="text-eyebrow uppercase text-gold mb-2 block">
             Get Started Today
           </span>
-          <h2 className="text-3xl font-extrabold font-heading text-(--text) mb-4">
+          <h2 className="text-h2 font-heading text-(--text) mb-4">
             Ready to Support Your Child's Learning?
           </h2>
-          <p className="text-sm text-(--text-soft) max-w-xl mx-auto leading-relaxed mb-8">
+          <p className="text-body-lg text-(--text-soft) max-w-xl mx-auto mb-8">
             Reach out to us directly for a free consultation. We will discuss your goals and match your child with the perfect tutor.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">

@@ -4,7 +4,7 @@ import heritageImg from '../assets/heritage-card.jpg'
 
 export default function ProgramShowcase() {
   return (
-    <section id="programs-showcase" className="section section--alt">
+    <section id="programs-showcase" className="section section--spacious section--alt">
       <div className="container section-title">
         <span className="eyebrow">What We Offer</span>
         <h2>Two Ways We Help Your Child Thrive</h2>

@@ -24,7 +24,7 @@ export default function ApproachSection() {
       <div className="container" style={{ maxWidth: 720, textAlign: 'center' }}>
         <span className="eyebrow">Learning, the Lauraedemy Way</span>
         <h2>Every child learns differently. Their learning should reflect that.</h2>
-        <p style={{ color: 'var(--text-soft)' }}>
+        <p className="text-body" style={{ color: 'var(--text-soft)' }}>
           Our programmes combine structure, personal attention, and encouragement to create
           learning experiences where children can understand, participate, ask questions, and
           grow in confidence.
@@ -43,7 +43,7 @@ export default function ApproachSection() {
               style={{ fontSize: '2.25rem', color: 'var(--accent)', margin: '0 auto 14px' }}
             />
             <h3 style={{ marginBottom: 8 }}>{title}</h3>
-            <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem' }}>{desc}</p>
+            <p className="text-small" style={{ color: 'var(--text-soft)' }}>{desc}</p>
           </div>
         ))}
       </div>

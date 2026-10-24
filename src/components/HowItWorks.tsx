@@ -18,7 +18,7 @@ export default function HowItWorks() {
     <section className="section">
       <div className="container section-title">
         <span className="eyebrow">Simple Steps</span>
-        <h2>How It Works</h2>
+        <h2 className="">How It Works</h2>
       </div>
 
       <div className="container">

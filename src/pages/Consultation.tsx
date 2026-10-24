@@ -19,22 +19,22 @@ export default function Consultation() {
         subtitle="A one-on-one conversation about your child's specific needs — no obligation, no pressure to enrol."
       />
 
-      <section className="py-16 bg-(--bg) relative overflow-hidden">
+      <section className="section section--spacious bg-(--bg) relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16">
             
             {/* Left Column: Topics */}
             <div className="p-8 rounded-3xl bg-(--bg-alt) border border-[rgba(59,36,21,0.12)] shadow-md flex flex-col justify-between">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-gold mb-3 block">
+                <span className="text-eyebrow uppercase text-gold mb-3 block">
                   What We'll Talk About
                 </span>
-                <h3 className="text-2xl font-bold font-heading text-(--text) mb-6">
+                <h3 className="text-h3 font-heading text-(--text) mb-6">
                   Personalised Guidance for Your Child
                 </h3>
                 <ul className="space-y-4">
                   {TOPICS.map((topic) => (
-                    <li key={topic} className="flex items-start gap-3 text-sm text-(--text-soft)">
+                    <li key={topic} className="flex items-start gap-3 text-body text-(--text-soft)">
                       <span className="w-5 h-5 rounded-full bg-gold/20 text-gold flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                         ✓
                       </span>
@@ -45,7 +45,7 @@ export default function Consultation() {
               </div>
 
               <div className="mt-8 pt-6 border-t border-[rgba(59,36,21,0.08)]">
-                <p className="text-xs text-(--text-soft) italic">
+                <p className="text-small text-(--text-soft) italic">
                   Note: This is a conversation, not a sales pitch — plenty of parents use it just to figure out what kind of support their child actually needs.
                 </p>
               </div>
@@ -54,13 +54,13 @@ export default function Consultation() {
             {/* Right Column: Direct Calendly & WhatsApp Booking */}
             <div className="p-8 rounded-3xl bg-(--bg-alt) border border-[rgba(59,36,21,0.12)] shadow-md flex flex-col justify-between">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-gold mb-3 block">
+                <span className="text-eyebrow uppercase text-gold mb-3 block">
                   Simple Online Booking
                 </span>
-                <h3 className="text-2xl font-bold font-heading text-(--text) mb-4">
+                <h3 className="text-h3 font-heading text-(--text) mb-4">
                   Choose Your Preferred Booking Method
                 </h3>
-                <p className="text-sm text-(--text-soft) leading-relaxed mb-6">
+                <p className="text-body text-(--text-soft) mb-6">
                   You can schedule a live video/phone call directly on Calendly or send us a message on WhatsApp.
                 </p>
 
@@ -79,15 +79,15 @@ export default function Consultation() {
                         </svg>
                       </div>
                       <div>
-                        <div className="text-sm font-bold text-brown group-hover:text-gold transition-colors">
+                        <div className="text-body font-bold text-brown group-hover:text-gold transition-colors">
                           Schedule on Calendly
                         </div>
-                        <div className="text-xs text-stone-500">
+                        <div className="text-small text-stone-500">
                           Pick a date &amp; time for a live consultation call
                         </div>
                       </div>
                     </div>
-                    <span className="text-xs font-bold text-gold group-hover:translate-x-1 transition-transform">
+                    <span className="text-small font-bold text-gold group-hover:translate-x-1 transition-transform">
                       Book ↗
                     </span>
                   </a>
@@ -95,10 +95,10 @@ export default function Consultation() {
                   {/* Option 2: WhatsApp */}
                   <div className="p-4 rounded-2xl bg-white border border-[rgba(59,36,21,0.15)] shadow-sm flex items-center justify-between">
                     <div>
-                      <div className="text-sm font-bold text-brown">
+                      <div className="text-body font-bold text-brown">
                         Chat on WhatsApp
                       </div>
-                      <div className="text-xs text-stone-500">
+                      <div className="text-small text-stone-500">
                         Fast messaging with our admissions team
                       </div>
                     </div>
@@ -108,7 +108,7 @@ export default function Consultation() {
               </div>
 
               <div className="mt-8 pt-6 border-t border-[rgba(59,36,21,0.08)] text-center">
-                <span className="text-xs font-bold text-(--text-soft)">
+                <span className="text-small text-(--text-soft)">
                   Available for UK, European &amp; Diaspora Families Worldwide
                 </span>
               </div>
@@ -119,10 +119,10 @@ export default function Consultation() {
           {/* Embedded Calendly Scheduler Widget Section */}
           <div className="bg-white rounded-3xl p-6 shadow-2xl border border-[rgba(59,36,21,0.12)]">
             <div className="text-center max-w-xl mx-auto mb-6">
-              <h3 className="text-2xl font-bold font-heading text-brown mb-2">
+              <h3 className="text-h3 font-heading text-brown mb-2">
                 Live Calendly Booking Widget
               </h3>
-              <p className="text-xs text-stone-500">
+              <p className="text-small text-stone-500">
                 Select an available slot below to lock in your parent consultation.
               </p>
             </div>

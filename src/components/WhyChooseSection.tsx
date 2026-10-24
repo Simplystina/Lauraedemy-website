@@ -25,33 +25,52 @@ const POINTS = [
 
 export default function WhyChooseSection() {
   return (
-    <section className="section">
+    <section className="section section--spacious">
       <div className="container section-title">
         <h2>Why Families Choose Lauraedemy</h2>
       </div>
 
-      <div className="container grid grid-2" style={{ maxWidth: 820 }}>
+      <div
+        className="container grid grid-cols-1 lg:grid-cols-2"
+        style={{ maxWidth: 960 }}
+      >
         {POINTS.map(({ icon: Icon, title, desc }) => (
           <div
             key={title}
             className="transition-colors duration-300"
             style={{
-              display: 'flex',
+              display: "flex",
               gap: 16,
               padding: 24,
               borderRadius: 16,
-              background: 'var(--bg-alt)',
-              border: '1px solid rgba(59, 36, 21, 0.08)',
+              background: "var(--bg-alt)",
+              border: "1px solid rgba(59, 36, 21, 0.08)",
             }}
           >
-            <Icon style={{ fontSize: '1.75rem', color: 'var(--accent)', flexShrink: 0 }} />
+            <Icon
+              style={{
+                fontSize: "1.75rem",
+                color: "var(--accent)",
+                flexShrink: 0,
+              }}
+            />
             <div>
-              <h3 style={{ marginBottom: 6, fontSize: '1.05rem' }}>{title}</h3>
-              <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem', margin: 0 }}>{desc}</p>
+              <p
+                className="text-body whitespace-nowrap"
+                style={{ marginBottom: 6 }}
+              >
+                {title}
+              </p>
+              <p
+                className="text-body"
+                style={{ color: "var(--text-soft)", margin: 0 }}
+              >
+                {desc}
+              </p>
             </div>
           </div>
         ))}
       </div>
     </section>
-  )
+  );
 }

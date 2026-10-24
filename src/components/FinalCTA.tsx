@@ -7,9 +7,9 @@ export default function FinalCTA() {
       className="section section--alt"
       style={{ textAlign: 'center', borderTop: '1px solid rgba(217, 164, 65, 0.35)' }}
     >
-      <div className="container" style={{ maxWidth: 560 }}>
-        <h2 style={{ marginBottom: 16 }}>Choose the Support That Fits Your Child Best</h2>
-        <p style={{ color: 'var(--text-soft)', fontSize: '1.05rem', marginBottom: 32 }}>
+      <div className="container" >
+        <h2>Choose the Support That Fits Your Child Best</h2>
+        <p className="text-body-lg" style={{ color: 'var(--text-soft)', marginBottom: 'var(--space-element-gap)' }}>
           Book a trial class or send an enquiry to find the right programme for your family.
         </p>
         <div className="flex flex-wrap justify-center gap-4">

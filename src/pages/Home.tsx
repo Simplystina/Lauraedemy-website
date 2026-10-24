@@ -8,6 +8,7 @@ import summerLibraryImg from '../assets/summer-students-library.png'
 // TODO: summer-students-desk.png was deleted from disk (never committed to git) —
 // temporarily reusing learningPersonalImg below until the original is re-uploaded.
 import learningPersonalImg from '../assets/learning-personal.jpg'
+import summerProgram2Img from '../assets/summer-program2.png'
 import scienceMathCardImg from '../assets/science-math-card.png'
 import heritageCardImg from '../assets/heritage-card.jpg'
 import { useLanguage } from '../context/LanguageContext'
@@ -37,7 +38,7 @@ export default function Home() {
   return (
     <>
       <section
-        className="relative overflow-hidden py-24 sm:py-32 text-center"
+        className="relative overflow-hidden hero-fullscreen text-center"
         style={{
           backgroundImage: `url(${heroImg})`,
           backgroundSize: "cover",
@@ -53,15 +54,15 @@ export default function Home() {
         />
         <div className="relative z-10 max-w-3xl mx-auto px-6 animate-fade-in-up">
           <h1
-            className="font-heading font-extrabold text-white text-3xl sm:text-4xl lg:text-5xl leading-tight mb-5"
+            className="font-heading text-white text-h1 mb-5"
             style={{ textShadow: "0 4px 16px rgba(0,0,0,0.35)" }}
           >
             {t("hero_title")}
           </h1>
-          <p className="text-white/90 text-base sm:text-lg leading-relaxed mb-6 max-w-2xl mx-auto">
+          <p className="text-white/90 text-body-lg mb-6 max-w-2xl mx-auto">
             {t("hero_lede")}
           </p>
-          <p className="text-white/75 text-sm leading-relaxed mb-9 max-w-xl mx-auto">
+          <p className="text-white/75 text-small mb-9 max-w-xl mx-auto">
             {t("hero_supporting")}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
@@ -76,7 +77,7 @@ export default function Home() {
       </section>
 
       {/* Introduction / Philosophy Section */}
-      <section className="py-16 sm:py-20 lg:py-24 bg-(--bg) relative overflow-hidden">
+      <section className="section bg-(--bg) relative overflow-hidden">
         {/* Soft background ambient glow */}
         <div className="absolute top-1/2 -left-20 -translate-y-1/2 w-72 h-72 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -102,7 +103,7 @@ export default function Home() {
                 {/* Floating pill badge */}
                 <div className="absolute -bottom-4 right-3 sm:-bottom-5 sm:right-6 bg-white/95 backdrop-blur-md px-3.5 py-1.5 sm:py-2 rounded-xl shadow-xl border border-[rgba(59,36,21,0.12)] flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-                  <span className="text-[11px] sm:text-xs font-bold text-brown tracking-wide">
+                  <span className="text-eyebrow text-brown">
                     {t("intro_badge")}
                   </span>
                 </div>
@@ -111,31 +112,31 @@ export default function Home() {
 
             {/* Content Column */}
             <div className="lg:col-span-6">
-              <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gold mb-2.5 inline-block">
+              <span className="text-eyebrow uppercase text-gold mb-2.5 inline-block">
                 {t("intro_eyebrow")}
               </span>
-              <h2 className="text-xl sm:text-2xl lg:text-[1.75rem] font-bold font-heading text-(--text) mb-4 leading-snug">
+              <h2 className="text-h2 font-heading text-(--text) mb-4">
                 {t("intro_title")}
               </h2>
-              <p className="text-sm sm:text-[15px] font-normal text-(--text-soft) leading-relaxed mb-5 text-justify">
+              <p className="text-body text-(--text-soft) mb-5 text-justify">
                 {t("intro_body")}
               </p>
 
               {/* Feature highlight points */}
               <div className="space-y-2.5 mb-6">
-                <div className="flex items-center gap-2.5 text-xs sm:text-[13px] font-medium text-(--text)">
+                <div className="flex items-center gap-2.5 text-small text-(--text)">
                   <span className="w-5 h-5 rounded-lg bg-gold/15 text-gold flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                     ✦
                   </span>
                   <span>{t("intro_highlight1")}</span>
                 </div>
-                <div className="flex items-center gap-2.5 text-xs sm:text-[13px] font-medium text-(--text)">
+                <div className="flex items-center gap-2.5 text-small text-(--text)">
                   <span className="w-5 h-5 rounded-lg bg-gold/15 text-gold flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                     ✦
                   </span>
                   <span>{t("intro_highlight2")}</span>
                 </div>
-                <div className="flex items-center gap-2.5 text-xs sm:text-[13px] font-medium text-(--text)">
+                <div className="flex items-center gap-2.5 text-small text-(--text)">
                   <span className="w-5 h-5 rounded-lg bg-gold/15 text-gold flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                     ✦
                   </span>
@@ -157,20 +158,20 @@ export default function Home() {
       </section>
 
       {/* Year-round Programs Section */}
-      <section className="py-16 sm:py-24 bg-(--bg-alt) relative overflow-hidden">
+      <section className="section section--spacious bg-(--bg-alt) relative overflow-hidden">
         {/* Soft background ambient accent glow */}
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[36rem] h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-5xl mx-auto px-6 relative z-10">
           {/* Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-gold mb-3 block">
+            <span className="text-eyebrow uppercase text-gold mb-3 block">
               {t("programs_preview_label")}
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-heading text-(--text) mb-4 tracking-tight">
+            <h2 className="text-h2 font-heading text-(--text) mb-4">
               {t("year_round_title")}
             </h2>
-            <p className="text-sm sm:text-base text-(--text-soft) leading-relaxed">
+            <p className="text-body-lg text-(--text-soft)">
               {t("year_round_subtitle")}
             </p>
           </div>
@@ -193,22 +194,22 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-brown/60 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/95 text-brown shadow-xs">
+                    <span className="px-2.5 py-1 rounded-full text-eyebrow bg-white/95 text-brown shadow-xs">
                       1-on-1 Online
                     </span>
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-(--bg-alt) text-(--accent) group-hover:bg-(--accent) group-hover:text-white transition-colors duration-300 shadow-xs">
+                    <span className="px-2.5 py-1 rounded-full text-eyebrow bg-(--bg-alt) text-(--accent) group-hover:bg-(--accent) group-hover:text-white transition-colors duration-300 shadow-xs">
                       {t("core_academic")}
                     </span>
                   </div>
                 </div>
 
-                <h3 className="text-2xl font-bold font-heading mb-3 text-(--text)">
+                <h3 className="text-h3 font-heading mb-3 text-(--text)">
                   {t("science_math_title")}
                 </h3>
-                <p className="text-sm text-(--text-soft) leading-relaxed mb-5">
+                <p className="text-body text-(--text-soft) mb-5">
                   {t("science_math_desc")}
                 </p>
-                <ul className="space-y-2 text-sm text-(--text-soft) font-medium mb-6">
+                <ul className="space-y-2 text-body text-(--text-soft) mb-6">
                   <li className="flex items-center gap-2.5">
                     <span className="text-gold font-bold">✦</span>{" "}
                     {t("science_f1")}
@@ -228,7 +229,7 @@ export default function Home() {
                 <PriceTag price={PRICING.science} />
                 <Link
                   to="/programs"
-                  className="w-full text-center px-6 py-3.5 rounded-full border-2 border-brown font-semibold text-sm text-(--text) transition-all duration-300 group-hover:bg-(--accent) group-hover:border-(--accent) group-hover:text-white group-hover:shadow-md"
+                  className="w-full text-center px-6 py-3.5 rounded-full border-2 border-brown text-button text-(--text) transition-all duration-300 group-hover:bg-(--accent) group-hover:border-(--accent) group-hover:text-white group-hover:shadow-md"
                 >
                   {t("learn_more")}
                 </Link>
@@ -251,22 +252,22 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-brown/60 via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/95 text-brown shadow-xs">
+                    <span className="px-2.5 py-1 rounded-full text-eyebrow bg-white/95 text-brown shadow-xs">
                       1-on-1 Live
                     </span>
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300 shadow-xs">
+                    <span className="px-2.5 py-1 rounded-full text-eyebrow bg-emerald-100 text-emerald-800 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300 shadow-xs">
                       {t("culture_language")}
                     </span>
                   </div>
                 </div>
 
-                <h3 className="text-2xl font-bold font-heading mb-3 text-(--text)">
+                <h3 className="text-h3 font-heading mb-3 text-(--text)">
                   {t("heritage_title")}
                 </h3>
-                <p className="text-sm text-(--text-soft) leading-relaxed mb-5">
+                <p className="text-body text-(--text-soft) mb-5">
                   {t("heritage_desc")}
                 </p>
-                <ul className="space-y-2 text-sm text-(--text-soft) font-medium mb-6">
+                <ul className="space-y-2 text-body text-(--text-soft) mb-6">
                   <li className="flex items-center gap-2.5">
                     <span className="text-gold font-bold">✦</span>{" "}
                     {t("heritage_f1")}
@@ -286,7 +287,7 @@ export default function Home() {
                 <PriceTag price={PRICING.heritage} />
                 <Link
                   to="/programs"
-                  className="w-full text-center px-6 py-3.5 rounded-full border-2 border-brown font-semibold text-sm text-(--text) transition-all duration-300 group-hover:bg-(--accent) group-hover:border-(--accent) group-hover:text-white group-hover:shadow-md"
+                  className="w-full text-center px-6 py-3.5 rounded-full border-2 border-brown text-button text-(--text) transition-all duration-300 group-hover:bg-(--accent) group-hover:border-(--accent) group-hover:text-white group-hover:shadow-md"
                 >
                   {t("learn_more")}
                 </Link>
@@ -298,7 +299,7 @@ export default function Home() {
           <div className="text-center mt-12">
             <Link
               to="/programs"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-brown font-bold text-xs sm:text-sm text-(--text) transition-all duration-300 hover:bg-brown hover:text-white hover:shadow-lg transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-brown text-button text-(--text) transition-all duration-300 hover:bg-brown hover:text-white hover:shadow-lg transform hover:-translate-y-0.5"
             >
               <span>{t("show_all_programs")}</span>
               <svg
@@ -321,7 +322,7 @@ export default function Home() {
 
       {/* Make Summer Count Section - Text Revolving Around 3-Image Composite */}
       <section
-        className="py-16 sm:py-24 bg-(--bg) relative overflow-hidden"
+        className="section section--spacious bg-(--bg) relative overflow-hidden"
         data-theme="science"
       >
         {/* Soft background ambient accent glow */}
@@ -330,13 +331,13 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
           {/* Top Centered Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-            <span className="text-xs font-bold uppercase tracking-widest text-(--accent) mb-3 inline-block">
+            <span className="text-eyebrow uppercase text-(--accent) mb-3 inline-block">
               {t("summer_badge")}
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-heading text-(--text) mb-4 tracking-tight">
+            <h2 className="text-h2 font-heading text-(--text) mb-4">
               {t("summer_title")}
             </h2>
-            <p className="text-sm sm:text-base text-(--text-soft) leading-relaxed">
+            <p className="text-body-lg text-(--text-soft)">
               {t("summer_desc")}
             </p>
           </div>
@@ -349,10 +350,10 @@ export default function Home() {
                 <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-900 flex items-center justify-center font-bold text-sm mb-2.5">
                   ✦
                 </div>
-                <h3 className="font-bold text-sm sm:text-base text-(--text) mb-1">
+                <h3 className="text-h4 text-(--text) mb-1">
                   Science &amp; Mathematics
                 </h3>
-                <p className="text-xs text-(--text-soft) leading-relaxed">
+                <p className="text-small text-(--text-soft)">
                   Catch up on key concepts and get ahead for the upcoming school
                   year.
                 </p>
@@ -362,10 +363,10 @@ export default function Home() {
                 <div className="w-8 h-8 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center font-bold text-sm mb-2.5">
                   ✦
                 </div>
-                <h3 className="font-bold text-sm sm:text-base text-(--text) mb-1">
+                <h3 className="text-h4 text-(--text) mb-1">
                   Flexible Weekly Sessions
                 </h3>
-                <p className="text-xs text-(--text-soft) leading-relaxed">
+                <p className="text-small text-(--text-soft)">
                   Scheduled around family travel, holidays, and summer
                   activities.
                 </p>
@@ -381,7 +382,7 @@ export default function Home() {
                 {/* Back Left Image (Tilted Left) */}
                 <div className="absolute left-0 sm:left-2 top-2 sm:top-4 w-40 sm:w-52 aspect-4/3 rounded-2xl overflow-hidden shadow-xl border-4 border-white/90 transform -rotate-8 transition-all duration-500 hover:rotate-0 hover:scale-105 hover:z-20 group">
                   <img
-                    src={learningPersonalImg}
+                    src={summerProgram2Img}
                     alt="Students Studying at Desk"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
@@ -416,10 +417,10 @@ export default function Home() {
                 <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center font-bold text-sm mb-2.5">
                   ✦
                 </div>
-                <h3 className="font-bold text-sm sm:text-base text-(--text) mb-1">
+                <h3 className="text-h4 text-(--text) mb-1">
                   Heritage Immersion
                 </h3>
-                <p className="text-xs text-(--text-soft) leading-relaxed">
+                <p className="text-small text-(--text-soft)">
                   Interactive 3x/week sessions in Igbo, Yoruba, Efik, and
                   Urhobo.
                 </p>
@@ -429,10 +430,10 @@ export default function Home() {
                 <div className="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-900 flex items-center justify-center font-bold text-sm mb-2.5">
                   ✦
                 </div>
-                <h3 className="font-bold text-sm sm:text-base text-(--text) mb-1">
+                <h3 className="text-h4 text-(--text) mb-1">
                   Confidence &amp; Mastery
                 </h3>
-                <p className="text-xs text-(--text-soft) leading-relaxed">
+                <p className="text-small text-(--text-soft)">
                   Start the new term prepared, self-assured, and ahead of the
                   curve.
                 </p>
@@ -444,7 +445,7 @@ export default function Home() {
           <div className="text-center mt-12 sm:mt-14">
             <Link
               to="/summer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-sm transition-all duration-300 bg-gold text-brown shadow-md hover:bg-[#4b2675] hover:text-white hover:border-[#4b2675] hover:shadow-xl hover:shadow-purple-900/25 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-button transition-all duration-300 bg-gold text-brown shadow-md hover:bg-[#4b2675] hover:text-white hover:border-[#4b2675] hover:shadow-xl hover:shadow-purple-900/25 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
             >
               <span>{t("summer_btn")}</span>
               <svg
@@ -480,20 +481,20 @@ export default function Home() {
       </section>
 
       {/* How It Works Section - Inspired by reference layout */}
-      <section className="py-20 md:py-28 bg-(--bg) relative overflow-hidden">
+      <section className="section bg-(--bg) relative overflow-hidden">
         {/* Soft background warm glow */}
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-6xl mx-auto px-6">
           {/* Header */}
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-gold mb-3 block">
+            <span className="text-eyebrow uppercase text-gold mb-3 block">
               {t("hiw_eyebrow")}
             </span>
-            <h2 className="text-2xl md:text-3xl font-extrabold font-heading text-(--text) mb-4">
+            <h2 className="text-h2 font-heading text-(--text) mb-4">
               {t("hiw_title")}
             </h2>
-            <p className="text-base text-(--text-soft) leading-relaxed">
+            <p className="text-body-lg text-(--text-soft)">
               {t("hiw_subtitle")}
             </p>
           </div>
@@ -513,11 +514,11 @@ export default function Home() {
                   <div className="absolute inset-0 bg-linear-to-t from-brown/40 via-transparent to-transparent" />
                 </div>
 
-                {/* Floating Pill Badge */}
-                <div className="absolute top-6 -right-3 sm:-right-6 bg-gold text-brown font-bold text-xs px-4 py-2 rounded-full shadow-lg flex items-center gap-2 border border-white/80">
+                {/* Floating Pill Badge — scales down at smaller breakpoints so it never looks oversized */}
+                <div className="absolute top-3 sm:top-5 md:top-6 -right-2 sm:-right-3 md:-right-6 bg-gold text-brown font-bold text-[10px] sm:text-xs px-2.5 py-1.5 sm:px-3.5 sm:py-2 md:px-4 rounded-full shadow-lg flex items-center gap-1.5 sm:gap-2 border border-white/80">
                   <span>{t("hiw_start_learning")}</span>
                   <svg
-                    className="w-3.5 h-3.5"
+                    className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -531,30 +532,33 @@ export default function Home() {
                   </svg>
                 </div>
 
-                {/* Overlapping Floating Mini Preview Card */}
-                <div className="absolute -bottom-8 -left-3 sm:-left-6 w-64 sm:w-72 bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 shadow-2xl border border-[rgba(59,36,21,0.12)]">
-                  <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-stone-100">
-                    <span className="text-xs font-bold text-brown uppercase tracking-wide">
+                {/* "Our Core Subjects" card — sits fully below the image on mobile so it never
+                    obscures the photo; from md up it overlaps the bottom-left corner again, but
+                    capped at ~144px wide (well under 40% of the image's width at every laptop/
+                    desktop breakpoint) with padding/text scaled down to match. */}
+                <div className="static mt-4 md:absolute md:mt-0 md:-bottom-6 lg:-bottom-8 md:-left-3 lg:-left-6 w-full md:w-36 bg-white/95 backdrop-blur-md rounded-2xl p-[var(--space-card-padding)] md:p-3 shadow-2xl border border-[rgba(59,36,21,0.12)]">
+                  <div className="flex items-center justify-between mb-2.5 md:mb-2 pb-2 md:pb-1.5 border-b border-stone-100">
+                    <span className="text-xs md:text-[10px] font-bold text-brown uppercase tracking-wide">
                       {t("hiw_core_subjects")}
                     </span>
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                    <span className="inline-flex items-center px-2 md:px-1.5 py-0.5 rounded-full text-[10px] md:text-[9px] font-bold bg-amber-100 text-amber-800">
                       {t("hiw_live")}
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-xs font-medium text-brown-soft">
-                    <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-stone-50 border border-stone-100">
+                  <div className="grid grid-cols-2 gap-2 md:gap-1.5 text-xs md:text-[10px] font-medium text-brown-soft">
+                    <div className="flex items-center gap-1.5 md:gap-1 p-1.5 md:p-1 rounded-lg bg-stone-50 border border-stone-100">
                       <span className="text-gold font-bold">✓</span> Science
                       &amp; Math
                     </div>
-                    <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-stone-50 border border-stone-100">
+                    <div className="flex items-center gap-1.5 md:gap-1 p-1.5 md:p-1 rounded-lg bg-stone-50 border border-stone-100">
                       <span className="text-gold font-bold">✓</span> Igbo &amp;
                       Yoruba
                     </div>
-                    <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-stone-50 border border-stone-100">
+                    <div className="flex items-center gap-1.5 md:gap-1 p-1.5 md:p-1 rounded-lg bg-stone-50 border border-stone-100">
                       <span className="text-gold font-bold">✓</span> GCSE /
                       A-Level
                     </div>
-                    <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-stone-50 border border-stone-100">
+                    <div className="flex items-center gap-1.5 md:gap-1 p-1.5 md:p-1 rounded-lg bg-stone-50 border border-stone-100">
                       <span className="text-gold font-bold">✓</span> Efik &amp;
                       Urhobo
                     </div>
@@ -590,10 +594,10 @@ export default function Home() {
 
                   {/* Text Content */}
                   <div className="pt-1">
-                    <h3 className="text-xl font-bold font-heading text-(--text) mb-2 flex items-center gap-2">
+                    <h3 className="text-h3 font-heading text-(--text) mb-2 flex items-center gap-2">
                       {t("hiw_step1_title")}
                     </h3>
-                    <p className="text-sm text-(--text-soft) leading-relaxed max-w-lg">
+                    <p className="text-body text-(--text-soft) max-w-lg">
                       {t("hiw_step1_desc")}
                     </p>
                   </div>
@@ -620,10 +624,10 @@ export default function Home() {
 
                   {/* Text Content */}
                   <div className="pt-1">
-                    <h3 className="text-xl font-bold font-heading text-(--text) mb-2">
+                    <h3 className="text-h3 font-heading text-(--text) mb-2">
                       {t("hiw_step2_title")}
                     </h3>
-                    <p className="text-sm text-(--text-soft) leading-relaxed max-w-lg">
+                    <p className="text-body text-(--text-soft) max-w-lg">
                       {t("hiw_step2_desc")}
                     </p>
                   </div>
@@ -650,10 +654,10 @@ export default function Home() {
 
                   {/* Text Content */}
                   <div className="pt-1">
-                    <h3 className="text-xl font-bold font-heading text-(--text) mb-2">
+                    <h3 className="text-h3 font-heading text-(--text) mb-2">
                       {t("hiw_step3_title")}
                     </h3>
-                    <p className="text-sm text-(--text-soft) leading-relaxed max-w-lg">
+                    <p className="text-body text-(--text-soft) max-w-lg">
                       {t("hiw_step3_desc")}
                     </p>
                   </div>
@@ -664,7 +668,7 @@ export default function Home() {
               <div className="mt-12 pl-0 sm:pl-18">
                 <Link
                   to="/how-it-works"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-brown text-(--text) font-semibold hover:bg-gold hover:border-gold hover:text-brown transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-brown text-(--text) text-button hover:bg-gold hover:border-gold hover:text-brown transition-all duration-300"
                 >
                   <span>{t("hiw_see_full")}</span>
                   <svg
@@ -801,7 +805,7 @@ export default function Home() {
       <section className="section section--alt">
         <div className="container section-title">
           <h2>{t("final_cta_title")}</h2>
-          <p>{t("final_cta_body")}</p>
+          <p className="text-body-lg">{t("final_cta_body")}</p>
         </div>
         <div className="container btn-row btn-row--center">
           <Button to="/contact" variant="primary">

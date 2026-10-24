@@ -42,22 +42,22 @@ export default function ProgramCard({
           style={{ background: 'linear-gradient(to top, rgba(59,36,21,0.65) 0%, transparent 55%)' }}
         />
         <span
-          className="absolute top-4 left-4 inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full"
+          className="absolute top-4 left-4 inline-block text-eyebrow uppercase px-3 py-1 rounded-full"
           style={{ background: 'var(--accent)', color: 'var(--accent-contrast, #fff)' }}
         >
           {eyebrow}
         </span>
-        <h3 className="absolute bottom-4 left-4 right-4 text-white font-heading text-xl font-bold">
+        <h3 className="absolute bottom-4 left-4 right-4 text-white font-heading text-h3">
           {title}
         </h3>
       </div>
 
       <div className="flex flex-col flex-1 p-6">
-        <p style={{ color: 'var(--text-soft)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: tagline ? 8 : 20 }}>
+        <p className="text-body" style={{ color: 'var(--text-soft)', marginBottom: tagline ? 8 : 20 }}>
           {description}
         </p>
         {tagline && (
-          <p style={{ color: 'var(--accent)', fontSize: '0.85rem', fontStyle: 'italic', marginBottom: 20 }}>
+          <p className="text-small" style={{ color: 'var(--accent)', fontStyle: 'italic', marginBottom: 20 }}>
             {tagline}
           </p>
         )}

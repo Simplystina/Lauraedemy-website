@@ -13,6 +13,7 @@ import Tutors from './pages/Tutors'
 import Testimonials from './pages/Testimonials'
 import FAQ from './pages/FAQ'
 import Contact from './pages/Contact'
+import GroupClasses from './pages/GroupClasses'
 import ScrollToTop from './components/ScrollToTop'
 import WhatsAppFAB from './components/WhatsAppFAB'
 import { LanguageProvider } from './context/LanguageContext'
@@ -28,6 +29,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/programs" element={<Programs />} />
+            <Route path="/group-classes" element={<GroupClasses />} />
             <Route path="/summer" element={<Summer />} />
             <Route path="/how-it-works" element={<HowItWorks />} />
             <Route path="/why-us" element={<WhyUs />} />

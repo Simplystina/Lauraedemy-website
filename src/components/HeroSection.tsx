@@ -4,7 +4,7 @@ import heroImg from '../assets/programs-hero.png'
 export default function HeroSection() {
   return (
     <section
-      className="relative overflow-hidden py-24 sm:py-32 text-center bg-stone-900"
+      className="relative overflow-hidden hero-fullscreen text-center bg-stone-900"
       style={{ backgroundImage: `url(${heroImg})`, backgroundSize: 'cover', backgroundPosition: 'center 25%' }}
     >
       <div
@@ -15,13 +15,13 @@ export default function HeroSection() {
         }}
       />
       <div className="relative z-10 max-w-3xl mx-auto px-6 animate-fade-in-up">
-        <span className="inline-block text-xs font-bold uppercase tracking-widest text-gold-soft mb-4">
+        <span className="inline-block text-eyebrow uppercase text-gold-soft mb-4">
           Our Programs
         </span>
-        <h1 className="font-heading font-extrabold text-white text-3xl sm:text-4xl lg:text-5xl leading-tight mb-5" style={{ textShadow: '0 4px 16px rgba(0,0,0,0.35)' }}>
+        <h1 className="font-heading text-h1 text-white mb-5" style={{ textShadow: '0 4px 16px rgba(0,0,0,0.35)' }}>
           Rooted in Culture. Rising in Confidence.
         </h1>
-        <p className="text-white/90 text-base sm:text-lg leading-relaxed mb-9 max-w-2xl mx-auto">
+        <p className="text-white/90 text-body-lg mb-9 max-w-2xl mx-auto">
           Personalised online learning in Science, Mathematics, and Heritage Languages —
           designed around your child, not a one-size-fits-all curriculum.
         </p>
